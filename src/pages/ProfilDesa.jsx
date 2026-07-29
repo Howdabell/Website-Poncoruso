@@ -3,10 +3,26 @@ import { ArrowRight, MapPin, Mountain, Droplets, Thermometer, Users, GraduationC
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
 import StatCounter from '../components/StatCounter';
-import { sejarah, visiMisi, geografi, demografi, dusun } from '../data/villageData';
+import { sejarah, visiMisi, geografi, dusun } from '../data/villageData';
+import { useAdmin } from '../context/AdminContext';
 import './ProfilDesa.css';
 
 export default function ProfilDesa() {
+  const { demografiData } = useAdmin();
+
+  const getSum = (nama) => {
+    const row = demografiData.find(d => d.nama === nama);
+    return row ? Number(row.jumlah) : 0;
+  };
+
+  const totalPenduduk = getSum('Total Penduduk') || 4852;
+  const lakilaki = getSum('Laki-laki') || 2438;
+  const perempuan = getSum('Perempuan') || 2414;
+  const kk = getSum('Kepala Keluarga') || 1524;
+
+  const pekerjaan = demografiData.filter(d => d.kategori === 'Pekerjaan').sort((a,b) => b.jumlah - a.jumlah);
+  const pendidikan = demografiData.filter(d => d.kategori === 'Pendidikan').sort((a,b) => b.jumlah - a.jumlah);
+
   return (
     <main className="profil-page" id="page-profil">
       {/* Hero */}
@@ -145,25 +161,25 @@ export default function ProfilDesa() {
             <ScrollReveal>
               <div className="demo-stat-card glass-card">
                 <Users size={28} className="text-accent" />
-                <StatCounter value={demografi.totalPenduduk} label="Total Penduduk" suffix="Jiwa" />
+                <StatCounter value={totalPenduduk} label="Total Penduduk" suffix="Jiwa" />
               </div>
             </ScrollReveal>
             <ScrollReveal>
               <div className="demo-stat-card glass-card">
                 <span className="demo-icon-text">♂</span>
-                <StatCounter value={demografi.lakilaki} label="Laki-laki" suffix="Jiwa" />
+                <StatCounter value={lakilaki} label="Laki-laki" suffix="Jiwa" />
               </div>
             </ScrollReveal>
             <ScrollReveal>
               <div className="demo-stat-card glass-card">
                 <span className="demo-icon-text">♀</span>
-                <StatCounter value={demografi.perempuan} label="Perempuan" suffix="Jiwa" />
+                <StatCounter value={perempuan} label="Perempuan" suffix="Jiwa" />
               </div>
             </ScrollReveal>
             <ScrollReveal>
               <div className="demo-stat-card glass-card">
                 <Users size={28} className="text-accent" />
-                <StatCounter value={demografi.kepalaKeluarga} label="Kepala Keluarga" suffix="KK" />
+                <StatCounter value={kk} label="Kepala Keluarga" suffix="KK" />
               </div>
             </ScrollReveal>
           </div>
@@ -174,8 +190,8 @@ export default function ProfilDesa() {
               <div className="demo-chart glass-card">
                 <h4><Briefcase size={18} /> Mata Pencaharian</h4>
                 <div className="bar-chart">
-                  {demografi.pekerjaan.map((p, i) => {
-                    const maxVal = Math.max(...demografi.pekerjaan.map(x => x.jumlah));
+                  {pekerjaan.map((p, i) => {
+                    const maxVal = Math.max(...pekerjaan.map(x => x.jumlah));
                     const width = (p.jumlah / maxVal) * 100;
                     return (
                       <div key={i} className="bar-chart__row">
@@ -194,8 +210,8 @@ export default function ProfilDesa() {
               <div className="demo-chart glass-card">
                 <h4><GraduationCap size={18} /> Tingkat Pendidikan</h4>
                 <div className="bar-chart">
-                  {demografi.pendidikan.map((p, i) => {
-                    const maxVal = Math.max(...demografi.pendidikan.map(x => x.jumlah));
+                  {pendidikan.map((p, i) => {
+                    const maxVal = Math.max(...pendidikan.map(x => x.jumlah));
                     const width = (p.jumlah / maxVal) * 100;
                     return (
                       <div key={i} className="bar-chart__row">

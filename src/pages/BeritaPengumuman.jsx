@@ -1,7 +1,8 @@
 import { Calendar, Clock, MapPin, ArrowRight, Bell, Megaphone, BarChart3 } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
-import { berita, agenda, pengumuman, apbdes } from '../data/villageData';
+import { agenda, pengumuman } from '../data/villageData';
+import { useAdmin } from '../context/AdminContext';
 import './BeritaPengumuman.css';
 
 function formatDate(dateStr) {
@@ -13,7 +14,25 @@ function formatCurrency(num) {
 }
 
 export default function BeritaPengumuman() {
-  const maxBelanja = Math.max(...apbdes.spiBelanja.map(b => b.jumlah));
+  const { beritaData: berita, apbdesData } = useAdmin();
+
+  // Find latest year
+  const tahunList = [...new Set(apbdesData.map(a => a.tahun))].sort((a,b) => b - a);
+  const tahun = tahunList.length > 0 ? tahunList[0] : new Date().getFullYear();
+
+  const currentApbdes = apbdesData.filter(a => a.tahun === tahun);
+  
+  const spiPendapatan = currentApbdes.filter(a => a.kategori === 'Pendapatan');
+  const spiBelanja = currentApbdes.filter(a => a.kategori === 'Belanja');
+
+  const totalPendapatan = spiPendapatan.reduce((sum, item) => sum + Number(item.jumlah), 0);
+  const totalBelanja = spiBelanja.reduce((sum, item) => sum + Number(item.jumlah), 0);
+
+  const apbdes = {
+    tahun, totalPendapatan, totalBelanja, spiPendapatan, spiBelanja
+  };
+
+  const maxBelanja = apbdes.spiBelanja.length > 0 ? Math.max(...apbdes.spiBelanja.map(b => b.jumlah)) : 1;
 
   return (
     <main className="berita-page" id="page-berita">

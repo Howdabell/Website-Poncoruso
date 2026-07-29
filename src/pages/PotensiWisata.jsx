@@ -2,10 +2,13 @@ import { MapPin, Star, Phone, ShoppingBag, Coffee, ArrowRight } from 'lucide-rea
 import { Link } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
-import { wisata, umkm, produkUnggulan } from '../data/villageData';
+import { produkUnggulan } from '../data/villageData';
+import { useAdmin } from '../context/AdminContext';
 import './PotensiWisata.css';
 
 export default function PotensiWisata() {
+  const { wisataData: wisata, umkmData: umkm } = useAdmin();
+
   return (
     <main className="potensi-page" id="page-potensi">
       {/* Hero */}

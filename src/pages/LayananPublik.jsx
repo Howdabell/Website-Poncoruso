@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { ChevronDown, ChevronUp, Clock, Phone, CheckCircle, FileText, CreditCard, Users, Baby, Home, Truck } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
-import { layananPublik, jamPelayanan, desaInfo } from '../data/villageData';
+import { jamPelayanan, desaInfo } from '../data/villageData';
+import { useAdmin } from '../context/AdminContext';
 import './LayananPublik.css';
 
 const iconMap = { FileText, CreditCard, Users, Baby, Home, Truck };
 
 export default function LayananPublik() {
+  const { layananData } = useAdmin();
   const [openService, setOpenService] = useState(null);
 
   const toggleService = (id) => {
@@ -67,9 +69,13 @@ export default function LayananPublik() {
           />
 
           <div className="layanan-list">
-            {layananPublik.map((lp, i) => {
-              const IconComponent = iconMap[lp.ikon];
+            {layananData.map((lp, i) => {
+              const IconComponent = iconMap[lp.ikon] || iconMap['FileText'];
               const isOpen = openService === lp.id;
+              
+              const persyaratanList = typeof lp.persyaratan === 'string' ? lp.persyaratan.split('\n').filter(Boolean) : [];
+              const prosedurList = typeof lp.prosedur === 'string' ? lp.prosedur.split('\n').filter(Boolean) : [];
+
               return (
                 <ScrollReveal key={lp.id} delay={i * 80}>
                   <div className={`layanan-accordion ${isOpen ? 'layanan-accordion--open' : ''}`} id={`layanan-${lp.id}`}>
@@ -99,10 +105,10 @@ export default function LayananPublik() {
                           <div className="layanan-detail-col">
                             <h4>📋 Persyaratan</h4>
                             <ul className="layanan-detail-list">
-                              {lp.persyaratan.map((p, j) => (
+                              {persyaratanList.map((p, j) => (
                                 <li key={j}>
                                   <CheckCircle size={14} className="text-accent" />
-                                  <span>{p}</span>
+                                  <span>{p.replace(/^-/, '').trim()}</span>
                                 </li>
                               ))}
                             </ul>
@@ -112,10 +118,10 @@ export default function LayananPublik() {
                           <div className="layanan-detail-col">
                             <h4>📝 Prosedur</h4>
                             <ol className="layanan-detail-steps">
-                              {lp.prosedur.map((p, j) => (
+                              {prosedurList.map((p, j) => (
                                 <li key={j}>
                                   <span className="step-number">{j + 1}</span>
-                                  <span>{p}</span>
+                                  <span>{p.replace(/^-/, '').trim()}</span>
                                 </li>
                               ))}
                             </ol>
@@ -128,7 +134,7 @@ export default function LayananPublik() {
                             <Clock size={16} className="text-accent" />
                             <div>
                               <span className="layanan-meta-label">Estimasi Waktu</span>
-                              <strong>{lp.estimasiWaktu}</strong>
+                              <strong>{lp.estimasi_waktu || lp.estimasiWaktu}</strong>
                             </div>
                           </div>
                           <div className="layanan-meta-item">

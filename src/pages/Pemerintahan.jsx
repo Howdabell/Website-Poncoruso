@@ -1,10 +1,19 @@
 import { User, Phone, Mail, Users } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
-import { perangkatDesa } from '../data/villageData';
+import { useAdmin } from '../context/AdminContext';
 import './Pemerintahan.css';
 
 export default function Pemerintahan() {
+  const { pemerintahanData } = useAdmin();
+
+  const kades = pemerintahanData.find((p) => p.urutan === 1) || { nama: 'Belum Diisi', jabatan: 'Kepala Desa' };
+  const sekdes = pemerintahanData.find((p) => p.urutan === 2) || { nama: 'Belum Diisi', jabatan: 'Sekretaris Desa' };
+  
+  // BPD is assumed to have BPD in their title or sequence > 90
+  const bpd = pemerintahanData.filter((p) => p.jabatan.includes('BPD'));
+  const perangkat = pemerintahanData.filter((p) => p.urutan > 2 && !p.jabatan.includes('BPD'));
+
   return (
     <main className="pemerintahan-page" id="page-pemerintahan">
       {/* Hero */}
@@ -36,12 +45,12 @@ export default function Pemerintahan() {
                 <h2>Kepala Desa Poncoruso</h2>
                 <div className="gold-line"></div>
                 <blockquote className="sambutan__quote">
-                  {perangkatDesa.kepalaDesa.sambutan}
+                  Assalamualaikum Wr. Wb. Selamat datang di Website Resmi Desa Poncoruso. Website ini kami hadirkan sebagai media informasi dan transparansi pemerintahan desa.
                 </blockquote>
                 <div className="sambutan__info">
-                  <h4>{perangkatDesa.kepalaDesa.nama}</h4>
-                  <p className="text-accent">{perangkatDesa.kepalaDesa.jabatan}</p>
-                  <p className="text-muted">Periode {perangkatDesa.kepalaDesa.periode}</p>
+                  <h4>{kades.nama}</h4>
+                  <p className="text-accent">{kades.jabatan}</p>
+                  <p className="text-muted">Periode 2021 - 2027</p>
                 </div>
               </div>
             </ScrollReveal>
@@ -61,8 +70,8 @@ export default function Pemerintahan() {
                 <div className="org-card__photo">
                   <User size={40} />
                 </div>
-                <h4>{perangkatDesa.kepalaDesa.nama}</h4>
-                <span className="org-card__position">{perangkatDesa.kepalaDesa.jabatan}</span>
+                <h4>{kades.nama}</h4>
+                <span className="org-card__position">{kades.jabatan}</span>
               </div>
             </div>
           </ScrollReveal>
@@ -79,8 +88,8 @@ export default function Pemerintahan() {
                 <div className="org-card__photo">
                   <User size={32} />
                 </div>
-                <h4>{perangkatDesa.sekretaris.nama}</h4>
-                <span className="org-card__position">{perangkatDesa.sekretaris.jabatan}</span>
+                <h4>{sekdes.nama}</h4>
+                <span className="org-card__position">{sekdes.jabatan}</span>
               </div>
             </div>
           </ScrollReveal>
@@ -93,11 +102,11 @@ export default function Pemerintahan() {
 
           {/* Perangkat Grid */}
           <div className="org-grid stagger-children">
-            {perangkatDesa.perangkat.map((p, i) => (
+            {perangkat.map((p, i) => (
               <ScrollReveal key={i}>
                 <div className="org-card glass-card" id={`perangkat-${i}`}>
                   <div className="org-card__photo org-card__photo--sm">
-                    <User size={24} />
+                    {p.foto ? <img src={p.foto} alt={p.nama} style={{width:'100%', height:'100%', objectFit:'cover', borderRadius:'50%'}} /> : <User size={24} />}
                   </div>
                   <h4>{p.nama}</h4>
                   <span className="org-card__position">{p.jabatan}</span>
@@ -114,11 +123,11 @@ export default function Pemerintahan() {
           <SectionHeader subtitle="Pengawasan" title="Badan Permusyawaratan Desa (BPD)" />
 
           <div className="bpd-grid stagger-children">
-            {perangkatDesa.bpd.map((b, i) => (
+            {bpd.map((b, i) => (
               <ScrollReveal key={i}>
                 <div className="bpd-card glass-card" id={`bpd-${i}`}>
                   <div className="bpd-card__photo">
-                    <User size={28} />
+                    {b.foto ? <img src={b.foto} alt={b.nama} style={{width:'100%', height:'100%', objectFit:'cover', borderRadius:'50%'}} /> : <User size={28} />}
                   </div>
                   <div className="bpd-card__info">
                     <h4>{b.nama}</h4>

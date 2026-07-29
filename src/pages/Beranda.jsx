@@ -7,7 +7,8 @@ import {
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
 import StatCounter from '../components/StatCounter';
-import { desaInfo, dusun, statistikCepat, layananPublik, berita, wisata, produkUnggulan } from '../data/villageData';
+import { desaInfo, dusun, statistikCepat, layananPublik, produkUnggulan } from '../data/villageData';
+import { useAdmin } from '../context/AdminContext';
 import './Beranda.css';
 
 const heroSlides = [
@@ -25,6 +26,7 @@ function formatDate(dateStr) {
 }
 
 export default function Beranda() {
+  const { beritaData: berita, wisataData: wisata } = useAdmin();
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -220,42 +222,50 @@ export default function Beranda() {
             description="Kabar terbaru dari Desa Poncoruso"
           />
           <div className="berita-preview__grid">
-            {/* Featured Article */}
-            <ScrollReveal className="reveal-left">
-              <div className="berita-featured" id="berita-featured">
-                <div className="berita-featured__image">
-                  <img src={berita[0].gambar} alt={berita[0].judul} />
-                  <div className="berita-featured__overlay"></div>
-                  <span className="berita-featured__cat">{berita[0].kategori}</span>
-                </div>
-                <div className="berita-featured__content">
-                  <span className="berita-featured__date">{formatDate(berita[0].tanggal)}</span>
-                  <h3>{berita[0].judul}</h3>
-                  <p>{berita[0].ringkasan}</p>
-                  <Link to="/berita" className="btn btn--ghost">
-                    Baca Selengkapnya <ArrowRight size={14} />
-                  </Link>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            {/* Side Articles */}
-            <div className="berita-side">
-              {berita.slice(1, 4).map((b, i) => (
-                <ScrollReveal key={b.id} delay={i * 100} className="reveal-right">
-                  <div className="berita-side__item" id={`berita-side-${b.id}`}>
-                    <div className="berita-side__image">
-                      <img src={b.gambar} alt={b.judul} />
+            {berita && berita.length > 0 ? (
+              <>
+                {/* Featured Article */}
+                <ScrollReveal className="reveal-left">
+                  <div className="berita-featured" id="berita-featured">
+                    <div className="berita-featured__image">
+                      <img src={berita[0].gambar} alt={berita[0].judul} />
+                      <div className="berita-featured__overlay"></div>
+                      <span className="berita-featured__cat">{berita[0].kategori}</span>
                     </div>
-                    <div className="berita-side__content">
-                      <span className="berita-side__cat">{b.kategori}</span>
-                      <h4>{b.judul}</h4>
-                      <span className="berita-side__date">{formatDate(b.tanggal)}</span>
+                    <div className="berita-featured__content">
+                      <span className="berita-featured__date">{formatDate(berita[0].tanggal)}</span>
+                      <h3>{berita[0].judul}</h3>
+                      <p>{berita[0].ringkasan}</p>
+                      <Link to="/berita" className="btn btn--ghost">
+                        Baca Selengkapnya <ArrowRight size={14} />
+                      </Link>
                     </div>
                   </div>
                 </ScrollReveal>
-              ))}
-            </div>
+
+                {/* Side Articles */}
+                <div className="berita-side">
+                  {berita.slice(1, 4).map((b, i) => (
+                    <ScrollReveal key={b.id} delay={i * 100} className="reveal-right">
+                      <div className="berita-side__item" id={`berita-side-${b.id}`}>
+                        <div className="berita-side__image">
+                          <img src={b.gambar} alt={b.judul} />
+                        </div>
+                        <div className="berita-side__content">
+                          <span className="berita-side__cat">{b.kategori}</span>
+                          <h4>{b.judul}</h4>
+                          <span className="berita-side__date">{formatDate(b.tanggal)}</span>
+                        </div>
+                      </div>
+                    </ScrollReveal>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div style={{ color: '#8A8474', textAlign: 'center', gridColumn: '1 / -1', padding: '40px 0' }}>
+                <p>Belum ada berita yang tersedia.</p>
+              </div>
+            )}
           </div>
           <ScrollReveal>
             <div className="text-center" style={{ marginTop: 'var(--space-2xl)' }}>
