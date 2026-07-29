@@ -1,0 +1,317 @@
+/* ============================================
+   BERITA & PENGUMUMAN
+   ============================================ */
+
+/* ========== BERITA FULL GRID ========== */
+.berita-full-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2xl);
+}
+
+.berita-full-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.berita-full-card:hover {
+  border-color: var(--color-border);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+.berita-full-card__image {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.berita-full-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.berita-full-card:hover .berita-full-card__image img {
+  transform: scale(1.06);
+}
+
+.berita-full-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, rgba(10, 18, 9, 0.6));
+}
+
+.berita-full-card__cat {
+  position: absolute;
+  top: var(--space-lg);
+  left: var(--space-lg);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-accent-gold);
+  color: var(--color-bg-primary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.berita-full-card__content {
+  padding: var(--space-xl) var(--space-2xl) var(--space-2xl);
+}
+
+.berita-full-card__date {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-accent-gold);
+  margin-bottom: var(--space-sm);
+}
+
+.berita-full-card__content h3 {
+  font-size: var(--text-xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-md);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.berita-full-card__content p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.berita-full-card__read {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-accent-gold);
+  font-weight: 500;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all var(--transition-base);
+}
+
+.berita-full-card:hover .berita-full-card__read {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ========== AGENDA & PENGUMUMAN ========== */
+.agenda-pengumuman-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+}
+
+/* Agenda */
+.agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.agenda-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.agenda-item__date-badge {
+  width: 65px;
+  height: 65px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--color-accent-gold), var(--color-accent-gold-dark));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.agenda-item__day {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-bg-primary);
+  line-height: 1;
+}
+
+.agenda-item__month {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-bg-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+.agenda-item__content h4 {
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.agenda-item__meta {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.agenda-item__meta span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Pengumuman */
+.pengumuman-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.pengumuman-item {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.pengumuman-item__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(201, 168, 76, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-gold);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.pengumuman-item__date {
+  font-size: var(--text-xs);
+  color: var(--color-accent-gold);
+}
+
+.pengumuman-item__content h4 {
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  margin: var(--space-xs) 0 var(--space-sm);
+  line-height: 1.4;
+}
+
+.pengumuman-item__content p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* ========== APBDes ========== */
+.apbdes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+}
+
+.apbdes-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.apbdes-card__header h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-xl);
+  color: var(--color-text-primary);
+  margin-bottom: 0;
+}
+
+.apbdes-total {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  color: var(--color-accent-gold);
+  font-weight: 600;
+}
+
+.apbdes-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.apbdes-row__info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.apbdes-row__name {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.apbdes-row__value {
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.apbdes-row__bar {
+  height: 6px;
+  background: rgba(245, 240, 232, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: var(--space-xs);
+}
+
+.apbdes-row__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent-gold), var(--color-accent-gold-light));
+  border-radius: 3px;
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.apbdes-row__fill--green {
+  background: linear-gradient(90deg, var(--color-accent-green), var(--color-accent-green-light));
+}
+
+.apbdes-row__persen {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .berita-full-grid { grid-template-columns: 1fr; }
+  .agenda-pengumuman-grid { grid-template-columns: 1fr; }
+  .apbdes-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .berita-full-card__image { height: 200px; }
+  .agenda-item__meta { flex-direction: column; gap: var(--space-xs); }
+}

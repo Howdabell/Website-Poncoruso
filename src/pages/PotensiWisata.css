@@ -1,0 +1,259 @@
+/* ============================================
+   POTENSI & WISATA
+   ============================================ */
+
+/* ========== WISATA FULL CARDS ========== */
+.wisata-full-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.wisata-full-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.wisata-full-card:nth-child(even) {
+  direction: rtl;
+}
+
+.wisata-full-card:nth-child(even) > * {
+  direction: ltr;
+}
+
+.wisata-full-card:hover {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-4px);
+}
+
+.wisata-full-card__image {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+}
+
+.wisata-full-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.wisata-full-card:hover .wisata-full-card__image img {
+  transform: scale(1.06);
+}
+
+.wisata-full-card__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(10, 18, 9, 0.5));
+}
+
+.wisata-full-card__badge {
+  position: absolute;
+  top: var(--space-lg);
+  left: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-accent-gold);
+  color: var(--color-bg-primary);
+  border-radius: 6px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.wisata-full-card__content {
+  padding: var(--space-3xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.wisata-full-card__location {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-accent-gold);
+  margin-bottom: var(--space-md);
+}
+
+.wisata-full-card__content h3 {
+  font-size: var(--text-3xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-md);
+}
+
+.wisata-full-card__content p {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  font-size: var(--text-base);
+}
+
+/* ========== UMKM ========== */
+.umkm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xl);
+}
+
+.umkm-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.umkm-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(201, 168, 76, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-gold);
+}
+
+.umkm-card__category {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent-gold);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: 20px;
+}
+
+.umkm-card h4 {
+  font-size: var(--text-xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.umkm-card p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.umkm-card__footer {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.umkm-card__owner {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-sm);
+}
+
+.umkm-card__owner strong {
+  color: var(--color-text-primary);
+}
+
+.umkm-card__contact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ========== PRODUK UNGGULAN ========== */
+.produk-unggulan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+.produk-unggulan-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-3xl);
+  text-align: center;
+  position: relative;
+  transition: all var(--transition-base);
+  overflow: hidden;
+}
+
+.produk-unggulan-card:hover {
+  border-color: var(--color-border);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-glow);
+}
+
+.produk-unggulan-card__number {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  font-family: var(--font-heading);
+  font-size: var(--text-5xl);
+  color: rgba(201, 168, 76, 0.08);
+  font-weight: 700;
+}
+
+.produk-unggulan-card__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-gold);
+  margin: 0 auto var(--space-xl);
+  border: 2px solid rgba(201, 168, 76, 0.2);
+}
+
+.produk-unggulan-card h3 {
+  font-size: var(--text-xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-md);
+}
+
+.produk-unggulan-card p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.produk-unggulan-card__line {
+  width: 40px;
+  height: 2px;
+  background: var(--color-accent-gold);
+  margin: var(--space-xl) auto 0;
+  transition: width var(--transition-base);
+}
+
+.produk-unggulan-card:hover .produk-unggulan-card__line {
+  width: 80px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .wisata-full-card { grid-template-columns: 1fr; }
+  .wisata-full-card:nth-child(even) { direction: ltr; }
+  .wisata-full-card__image { height: 250px; }
+  .umkm-grid { grid-template-columns: 1fr; }
+  .produk-unggulan-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .produk-unggulan-grid { grid-template-columns: 1fr; }
+  .wisata-full-card__content { padding: var(--space-xl); }
+}

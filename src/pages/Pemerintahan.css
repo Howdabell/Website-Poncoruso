@@ -1,0 +1,197 @@
+/* ============================================
+   PEMERINTAHAN
+   ============================================ */
+
+/* ========== SAMBUTAN ========== */
+.sambutan {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: var(--space-4xl);
+  align-items: center;
+}
+
+.sambutan__photo {
+  position: relative;
+}
+
+.sambutan__photo-placeholder {
+  width: 100%;
+  height: 420px;
+  border-radius: var(--border-radius-lg);
+  background: var(--color-bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.sambutan__photo-accent {
+  position: absolute;
+  bottom: -12px;
+  right: -12px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--color-accent-gold);
+  border-radius: var(--border-radius-lg);
+  opacity: 0.2;
+  z-index: -1;
+}
+
+.sambutan__content h2 {
+  font-size: var(--text-4xl);
+  margin: var(--space-md) 0 var(--space-lg);
+}
+
+.sambutan__quote {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  padding-left: var(--space-xl);
+  border-left: 3px solid var(--color-accent-gold);
+  margin-bottom: var(--space-2xl);
+}
+
+.sambutan__info h4 {
+  font-size: var(--text-xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.sambutan__info p {
+  margin-bottom: var(--space-xs);
+}
+
+/* ========== ORG CHART ========== */
+.org-top {
+  display: flex;
+  justify-content: center;
+}
+
+.org-card {
+  text-align: center;
+  padding: var(--space-xl) var(--space-2xl) !important;
+  min-width: 250px;
+}
+
+.org-card--primary {
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.15), rgba(201, 168, 76, 0.05));
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+.org-card--secondary {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--border-radius);
+}
+
+.org-card__photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-gold);
+  margin: 0 auto var(--space-md);
+  border: 2px solid var(--color-border);
+}
+
+.org-card__photo--sm {
+  width: 60px;
+  height: 60px;
+}
+
+.org-card h4 {
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.org-card__position {
+  font-size: var(--text-sm);
+  color: var(--color-accent-gold);
+}
+
+/* Connector Lines */
+.org-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-md) 0;
+}
+
+.org-line--vertical {
+  width: 2px;
+  height: 40px;
+  background: var(--color-border);
+}
+
+.org-line--horizontal {
+  width: 60%;
+  max-width: 700px;
+  height: 2px;
+  background: var(--color-border);
+}
+
+/* Perangkat Grid */
+.org-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  margin-top: var(--space-md);
+}
+
+/* ========== BPD ========== */
+.bpd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+.bpd-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.bpd-card__photo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(201, 168, 76, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-gold);
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+}
+
+.bpd-card__info h4 {
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.bpd-card__info span {
+  font-size: var(--text-sm);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .sambutan { grid-template-columns: 1fr; }
+  .sambutan__photo-placeholder { height: 300px; max-width: 350px; margin: 0 auto; }
+  .org-grid { grid-template-columns: repeat(2, 1fr); }
+  .bpd-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .org-grid { grid-template-columns: 1fr; }
+  .bpd-grid { grid-template-columns: 1fr; }
+  .org-card { min-width: auto; }
+}

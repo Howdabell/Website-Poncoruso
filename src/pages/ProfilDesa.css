@@ -1,0 +1,403 @@
+/* ============================================
+   SHARED PAGE STYLES + PROFIL DESA
+   ============================================ */
+
+/* ========== PAGE HERO (Shared) ========== */
+.page-hero {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 18, 9, 0.95) 0%,
+    rgba(10, 18, 9, 0.5) 50%,
+    rgba(10, 18, 9, 0.3) 100%
+  );
+}
+
+.page-hero__content {
+  position: relative;
+  z-index: 2;
+  padding-bottom: var(--space-3xl);
+  animation: fadeInUp 0.8s ease both;
+}
+
+.page-hero__content span {
+  display: inline-block;
+  margin-bottom: var(--space-md);
+  font-size: var(--text-sm);
+}
+
+.page-hero__content h1 {
+  font-size: var(--text-6xl);
+  line-height: 1.1;
+  margin-bottom: var(--space-md);
+}
+
+.page-hero__content p {
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+  max-width: 500px;
+}
+
+/* ========== PROFIL SPLIT ========== */
+.profil-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4xl);
+  align-items: center;
+}
+
+.profil-text {
+  color: var(--color-text-secondary);
+  line-height: 1.9;
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-base);
+}
+
+.profil-split__image {
+  position: relative;
+}
+
+.profil-split__image img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.profil-split__accent-border {
+  position: absolute;
+  bottom: -15px;
+  right: -15px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--color-accent-gold);
+  border-radius: var(--border-radius-lg);
+  opacity: 0.3;
+  z-index: -1;
+}
+
+/* ========== VISI MISI ========== */
+.visi-card {
+  text-align: center;
+  padding: var(--space-3xl) !important;
+  margin-bottom: var(--space-3xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.visi-card__label {
+  color: var(--color-accent-gold);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-lg);
+  display: block;
+}
+
+.visi-card__text {
+  font-size: var(--text-2xl);
+  color: var(--color-text-primary);
+  font-style: italic;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.misi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xl);
+}
+
+.misi-item {
+  position: relative;
+  padding-left: var(--space-3xl) !important;
+}
+
+.misi-item__number {
+  position: absolute;
+  top: var(--space-lg);
+  left: var(--space-lg);
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: rgba(201, 168, 76, 0.15);
+  line-height: 1;
+}
+
+.misi-item p {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+/* ========== GEOGRAFI ========== */
+.geo-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--space-3xl);
+  align-items: start;
+}
+
+.geo-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.geo-stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) !important;
+}
+
+.geo-stat strong {
+  display: block;
+  color: var(--color-text-primary);
+  font-size: var(--text-lg);
+}
+
+.geo-stat span {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.geo-batas h4 {
+  font-size: var(--text-xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xl);
+}
+
+.batas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.batas-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.batas-label {
+  font-size: var(--text-xs);
+  color: var(--color-accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.batas-value {
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+/* ========== DEMOGRAFI ========== */
+.demo-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-xl);
+  margin-bottom: var(--space-3xl);
+}
+
+.demo-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-md);
+}
+
+.demo-icon-text {
+  font-size: var(--text-3xl);
+  color: var(--color-accent-gold);
+}
+
+.demo-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+}
+
+.demo-chart h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-lg);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xl);
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.bar-chart__row {
+  display: grid;
+  grid-template-columns: 130px 1fr 60px;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.bar-chart__label {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-chart__track {
+  height: 8px;
+  background: rgba(245, 240, 232, 0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-chart__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent-gold), var(--color-accent-gold-light));
+  border-radius: 4px;
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bar-chart__fill--alt {
+  background: linear-gradient(90deg, var(--color-accent-green), var(--color-accent-green-light));
+}
+
+.bar-chart__value {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+/* ========== DUSUN DETAIL ========== */
+.dusun-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+  margin-bottom: var(--space-4xl);
+  padding-bottom: var(--space-4xl);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.dusun-detail:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.dusun-detail--reverse {
+  direction: rtl;
+}
+
+.dusun-detail--reverse > * {
+  direction: ltr;
+}
+
+.dusun-detail__image {
+  position: relative;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+}
+
+.dusun-detail__image img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+
+.dusun-detail__number {
+  position: absolute;
+  top: var(--space-xl);
+  left: var(--space-xl);
+  font-family: var(--font-heading);
+  font-size: var(--text-6xl);
+  color: rgba(201, 168, 76, 0.25);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.dusun-detail__content h3 {
+  font-size: var(--text-3xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-md);
+}
+
+.dusun-detail__content p {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  margin-bottom: var(--space-xl);
+}
+
+.dusun-detail__info {
+  display: flex;
+  gap: var(--space-2xl);
+  margin-bottom: var(--space-lg);
+}
+
+.dusun-detail__info-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.dusun-detail__info-item span {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.dusun-detail__info-item strong {
+  color: var(--color-text-primary);
+  font-size: var(--text-base);
+}
+
+.dusun-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .profil-split { grid-template-columns: 1fr; }
+  .misi-grid { grid-template-columns: 1fr; }
+  .geo-grid { grid-template-columns: 1fr; }
+  .demo-stats { grid-template-columns: repeat(2, 1fr); }
+  .demo-charts { grid-template-columns: 1fr; }
+  .dusun-detail { grid-template-columns: 1fr; }
+  .dusun-detail--reverse { direction: ltr; }
+}
+
+@media (max-width: 768px) {
+  .page-hero { height: 50vh; min-height: 350px; }
+  .page-hero__content h1 { font-size: var(--text-4xl); }
+  .geo-stats { grid-template-columns: 1fr; }
+  .dusun-detail__info { flex-direction: column; gap: var(--space-md); }
+  .bar-chart__row { grid-template-columns: 100px 1fr 50px; }
+}
