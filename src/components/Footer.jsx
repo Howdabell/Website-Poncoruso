@@ -5,11 +5,11 @@ import './Footer.css';
 
 const navLinks = [
   { path: '/', label: 'Beranda' },
-  { path: '/profil', label: 'Profil Desa' },
+  { path: '/berita', label: 'Berita & Pengumuman' },
   { path: '/pemerintahan', label: 'Pemerintahan' },
   { path: '/layanan', label: 'Layanan Publik' },
   { path: '/potensi-wisata', label: 'Potensi & Wisata' },
-  { path: '/berita', label: 'Berita & Pengumuman' },
+  { path: '/profil', label: 'Profil Desa' },
 ];
 
 export default function Footer() {

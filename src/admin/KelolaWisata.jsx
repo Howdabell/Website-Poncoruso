@@ -111,10 +111,10 @@ function ConfirmDelete({ item, onConfirm, onClose }) {
     <div className="admin-modal-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="admin-modal admin-modal--sm" role="dialog" aria-modal="true">
         <div className="admin-confirm">
-          <div className="admin-confirm-icon">🗑️</div>
+          <div className="admin-confirm-icon" aria-hidden="true"></div>
           <h4>Hapus Wisata?</h4>
           <p>
-            Destinasi <strong style={{ color: '#F5F0E8' }}>"{item.nama}"</strong> akan dihapus
+            Destinasi <strong style={{ color: 'var(--admin-text)' }}>"{item.nama}"</strong> akan dihapus
             permanen.
           </p>
           <div className="admin-confirm-actions">
@@ -207,13 +207,13 @@ export default function KelolaWisata() {
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="🔍  Cari nama atau lokasi wisata..."
+          placeholder="Cari nama atau lokasi wisata..."
           style={{
-            background: '#141f13',
-            border: '1px solid rgba(201,168,76,0.18)',
+            background: 'var(--admin-surface)',
+            border: '1px solid rgba(201,168,76,0.22)',
             borderRadius: '10px',
             padding: '10px 16px',
-            color: '#F5F0E8',
+            color: 'var(--admin-text)',
             fontFamily: 'Inter, sans-serif',
             fontSize: '0.9rem',
             outline: 'none',
@@ -230,7 +230,7 @@ export default function KelolaWisata() {
           style={{ borderRadius: '14px', overflow: 'hidden' }}
         >
           <div className="admin-empty">
-            <div className="admin-empty-icon">{search ? '🔍' : '🏞️'}</div>
+            <div className="admin-empty-icon" aria-hidden="true"></div>
             <p>
               {search
                 ? 'Tidak ada wisata yang cocok.'
@@ -250,8 +250,8 @@ export default function KelolaWisata() {
             <div
               key={w.id}
               style={{
-                background: '#141f13',
-                border: '1px solid rgba(201,168,76,0.08)',
+                background: 'var(--admin-surface)',
+                border: '1px solid rgba(201,168,76,0.18)',
                 borderRadius: '14px',
                 overflow: 'hidden',
                 transition: 'all 300ms ease',
@@ -269,36 +269,35 @@ export default function KelolaWisata() {
                 <div
                   style={{
                     height: '160px',
-                    background: '#182917',
+                    background: 'var(--admin-surface-alt)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     fontSize: '2.5rem',
                   }}
                 >
-                  🏔️
                 </div>
               )}
 
               {/* Info */}
               <div style={{ padding: '16px' }}>
-                <div style={{ color: '#F5F0E8', fontWeight: '600', fontSize: '1rem', marginBottom: '6px' }}>
+                <div style={{ color: 'var(--admin-text)', fontWeight: '600', fontSize: '1rem', marginBottom: '6px' }}>
                   {w.nama}
                 </div>
                 {w.lokasi && (
-                  <div style={{ color: '#8A8474', fontSize: '0.8rem', marginBottom: '4px' }}>
-                    📍 {w.lokasi}
+                  <div style={{ color: 'var(--admin-muted)', fontSize: '0.8rem', marginBottom: '4px' }}>
+                    {w.lokasi}
                   </div>
                 )}
                 <div style={{ marginBottom: '10px' }}>
                   <span className="admin-badge" style={{ background: 'rgba(91,138,60,0.12)', color: '#7FB356', borderColor: 'rgba(91,138,60,0.25)' }}>
-                    🎟️ {w.tiket || 'Gratis'}
+                    {w.tiket || 'Gratis'}
                   </span>
                 </div>
                 {w.deskripsi && (
                   <p
                     style={{
-                      color: '#8A8474',
+                      color: 'var(--admin-muted)',
                       fontSize: '0.8rem',
                       lineHeight: '1.5',
                       margin: '0 0 12px',
@@ -316,13 +315,13 @@ export default function KelolaWisata() {
                     className="admin-btn admin-btn--edit"
                     onClick={() => handleEdit(w)}
                   >
-                    ✏️ Edit
+                    Edit
                   </button>
                   <button
                     className="admin-btn admin-btn--delete"
                     onClick={() => setDeleteTarget(w)}
                   >
-                    🗑️ Hapus
+                    Hapus
                   </button>
                 </div>
               </div>
@@ -334,7 +333,7 @@ export default function KelolaWisata() {
       {/* Modals */}
       {showModal && (
         <WisataModal
-          title={editTarget ? '✏️ Edit Wisata' : '➕ Tambah Wisata Baru'}
+          title={editTarget ? 'Edit Wisata' : 'Tambah Wisata Baru'}
           form={form}
           setForm={setForm}
           onSave={handleSave}

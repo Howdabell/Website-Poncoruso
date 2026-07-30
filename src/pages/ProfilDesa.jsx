@@ -8,20 +8,17 @@ import { useAdmin } from '../context/AdminContext';
 import './ProfilDesa.css';
 
 export default function ProfilDesa() {
-  const { demografiData } = useAdmin();
+  const { demografiData, demografiEducationData, demografiJobData, demografiSummaryData } = useAdmin();
 
-  const getSum = (nama) => {
-    const row = demografiData.find(d => d.nama === nama);
-    return row ? Number(row.jumlah) : 0;
-  };
+  const summary = demografiSummaryData && demografiSummaryData.length > 0 ? demografiSummaryData[0] : null;
 
-  const totalPenduduk = getSum('Total Penduduk') || 4852;
-  const lakilaki = getSum('Laki-laki') || 2438;
-  const perempuan = getSum('Perempuan') || 2414;
-  const kk = getSum('Kepala Keluarga') || 1524;
+  const totalPenduduk = summary ? summary.total_penduduk : (demografiData.find(d => d.nama === 'Total Penduduk') ? Number(demografiData.find(d => d.nama === 'Total Penduduk').jumlah) : 4852);
+  const lakilaki = summary ? summary.laki : (demografiData.find(d => d.nama === 'Laki-laki') ? Number(demografiData.find(d => d.nama === 'Laki-laki').jumlah) : 2438);
+  const perempuan = summary ? summary.perempuan : (demografiData.find(d => d.nama === 'Perempuan') ? Number(demografiData.find(d => d.nama === 'Perempuan').jumlah) : 2414);
+  const kk = demografiData.find(d => d.nama === 'Kepala Keluarga') ? Number(demografiData.find(d => d.nama === 'Kepala Keluarga').jumlah) : 1524;
 
-  const pekerjaan = demografiData.filter(d => d.kategori === 'Pekerjaan').sort((a,b) => b.jumlah - a.jumlah);
-  const pendidikan = demografiData.filter(d => d.kategori === 'Pendidikan').sort((a,b) => b.jumlah - a.jumlah);
+  const pekerjaan = demografiJobData.slice().sort((a,b) => (b.jumlah || 0) - (a.jumlah || 0));
+  const pendidikan = demografiEducationData.slice().sort((a,b) => b.jumlah - a.jumlah);
 
   return (
     <main className="profil-page" id="page-profil">
@@ -191,15 +188,18 @@ export default function ProfilDesa() {
                 <h4><Briefcase size={18} /> Mata Pencaharian</h4>
                 <div className="bar-chart">
                   {pekerjaan.map((p, i) => {
-                    const maxVal = Math.max(...pekerjaan.map(x => x.jumlah));
-                    const width = (p.jumlah / maxVal) * 100;
+                    const nums = pekerjaan.map(x => Number(x.jumlah || 0));
+                    const maxVal = nums.length ? Math.max(...nums) : 1;
+                    const val = Number(p.jumlah || 0);
+                    const width = (val / maxVal) * 100;
+                    const label = p.pekerjaan || p.nama || '';
                     return (
                       <div key={i} className="bar-chart__row">
-                        <span className="bar-chart__label">{p.nama}</span>
+                        <span className="bar-chart__label">{label}</span>
                         <div className="bar-chart__track">
                           <div className="bar-chart__fill" style={{ width: `${width}%` }}></div>
                         </div>
-                        <span className="bar-chart__value">{p.jumlah.toLocaleString('id-ID')}</span>
+                        <span className="bar-chart__value">{val.toLocaleString('id-ID')}</span>
                       </div>
                     );
                   })}
@@ -211,15 +211,17 @@ export default function ProfilDesa() {
                 <h4><GraduationCap size={18} /> Tingkat Pendidikan</h4>
                 <div className="bar-chart">
                   {pendidikan.map((p, i) => {
-                    const maxVal = Math.max(...pendidikan.map(x => x.jumlah));
-                    const width = (p.jumlah / maxVal) * 100;
+                    const maxVal = Math.max(...pendidikan.map(x => Number(x.jumlah || 0)));
+                    const val = Number(p.jumlah || 0);
+                    const width = (val / maxVal) * 100;
+                    const label = p.tingkat || p.nama || '';
                     return (
                       <div key={i} className="bar-chart__row">
-                        <span className="bar-chart__label">{p.nama}</span>
+                        <span className="bar-chart__label">{label}</span>
                         <div className="bar-chart__track">
                           <div className="bar-chart__fill bar-chart__fill--alt" style={{ width: `${width}%` }}></div>
                         </div>
-                        <span className="bar-chart__value">{p.jumlah.toLocaleString('id-ID')}</span>
+                        <span className="bar-chart__value">{val.toLocaleString('id-ID')}</span>
                       </div>
                     );
                   })}

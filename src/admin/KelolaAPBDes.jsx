@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAdmin } from '../context/AdminContext';
 
 const EMPTY_FORM = {
@@ -77,6 +77,11 @@ export default function KelolaAPBDes() {
   const formatCurrency = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(num);
 
   const years = [...new Set(apbdesData.map(a => a.tahun))].sort((a, b) => b - a);
+  useEffect(() => {
+  if (years.length > 0 && !years.includes(filterTahun)) {
+    setFilterTahun(years[0]);
+  }
+  }, [apbdesData]);
   const currentData = apbdesData.filter(a => a.tahun === filterTahun);
   
   const totalPendapatan = currentData.filter(a => a.kategori === 'Pendapatan').reduce((sum, item) => sum + Number(item.jumlah), 0);
@@ -93,11 +98,11 @@ export default function KelolaAPBDes() {
       </div>
 
       <div style={{ marginBottom: '20px', display: 'flex', gap: '10px', alignItems: 'center' }}>
-        <span style={{ color: '#F5F0E8' }}>Tahun Anggaran:</span>
+        <span style={{ color: 'var(--admin-text)' }}>Tahun Anggaran:</span>
         <select 
           value={filterTahun} 
           onChange={(e) => setFilterTahun(Number(e.target.value))}
-          style={{ padding: '6px 12px', background: '#141f13', color: '#F5F0E8', border: '1px solid rgba(201,168,76,0.3)', borderRadius: '6px' }}
+          style={{ padding: '6px 12px', background: 'var(--admin-surface)', color: 'var(--admin-text)', border: '1px solid rgba(201,168,76,0.3)', borderRadius: '6px' }}
         >
           {years.length === 0 && <option value={new Date().getFullYear()}>{new Date().getFullYear()}</option>}
           {years.map(y => <option key={y} value={y}>{y}</option>)}
@@ -106,12 +111,12 @@ export default function KelolaAPBDes() {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
         <div className="admin-stat-card" style={{ borderTop: '3px solid #7FB356' }}>
-          <h4>Total Pendapatan</h4>
-          <h2 style={{ color: '#7FB356', marginTop: '10px' }}>{formatCurrency(totalPendapatan)}</h2>
+          <h4 style={{ color: 'var(--admin-text)', margin: 0 }}>Total Pendapatan</h4>
+          <h2 style={{ color: '#7FB356', marginTop: '10px', marginBottom: 0 }}>{formatCurrency(totalPendapatan)}</h2>
         </div>
         <div className="admin-stat-card" style={{ borderTop: '3px solid #E63946' }}>
-          <h4>Total Belanja</h4>
-          <h2 style={{ color: '#E63946', marginTop: '10px' }}>{formatCurrency(totalBelanja)}</h2>
+          <h4 style={{ color: 'var(--admin-text)', margin: 0 }}>Total Belanja</h4>
+          <h2 style={{ color: '#E63946', marginTop: '10px', marginBottom: 0 }}>{formatCurrency(totalBelanja)}</h2>
         </div>
       </div>
 
@@ -145,7 +150,7 @@ export default function KelolaAPBDes() {
             ))}
             {currentData.length === 0 && (
               <tr>
-                <td colSpan="4" style={{ textAlign: 'center', padding: '30px', color: '#8A8474' }}>Belum ada data untuk tahun ini.</td>
+                <td colSpan="4" style={{ textAlign: 'center', padding: '30px', color: 'var(--admin-muted)' }}>Belum ada data untuk tahun ini.</td>
               </tr>
             )}
           </tbody>

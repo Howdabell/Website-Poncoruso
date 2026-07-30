@@ -132,7 +132,7 @@ function BeritaModal({ title, form, setForm, onSave, onClose }) {
           </div>
           <div className="admin-modal-footer">
             <button type="button" className="admin-btn admin-btn--cancel" onClick={onClose}>Batal</button>
-            <button type="submit" className="admin-btn admin-btn--save">💾 Simpan</button>
+            <button type="submit" className="admin-btn admin-btn--save">Simpan</button>
           </div>
         </form>
       </div>
@@ -146,10 +146,10 @@ function ConfirmDelete({ item, onConfirm, onClose }) {
     <div className="admin-modal-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="admin-modal admin-modal--sm" role="dialog" aria-modal="true">
         <div className="admin-confirm">
-          <div className="admin-confirm-icon">🗑️</div>
+          <div className="admin-confirm-icon" aria-hidden="true"></div>
           <h4>Hapus Berita?</h4>
           <p>
-            Berita <strong style={{ color: '#F5F0E8' }}>"{item.judul}"</strong> akan dihapus
+            Berita <strong style={{ color: 'var(--admin-text)' }}>"{item.judul}"</strong> akan dihapus
             permanen dan tidak dapat dikembalikan.
           </p>
           <div className="admin-confirm-actions">
@@ -247,13 +247,13 @@ export default function KelolaBerita() {
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="🔍  Cari judul atau kategori berita..."
+          placeholder="Cari judul atau kategori berita..."
           style={{
-            background: '#141f13',
+            background: 'var(--admin-surface)',
             border: '1px solid rgba(201,168,76,0.18)',
             borderRadius: '10px',
             padding: '10px 16px',
-            color: '#F5F0E8',
+            color: 'var(--admin-text)',
             fontFamily: 'Inter, sans-serif',
             fontSize: '0.9rem',
             outline: 'none',
@@ -266,15 +266,15 @@ export default function KelolaBerita() {
       {/* Table */}
       <div className="admin-section">
         <div className="admin-section-header">
-          <h3>📰 Daftar Berita</h3>
-          <span style={{ color: '#8A8474', fontSize: '0.85rem' }}>
+          <h3>Daftar Berita</h3>
+          <span style={{ color: 'var(--admin-muted)', fontSize: '0.85rem' }}>
             {filtered.length} dari {beritaData.length} berita
           </span>
         </div>
 
         {filtered.length === 0 ? (
           <div className="admin-empty">
-            <div className="admin-empty-icon">{search ? '🔍' : '📭'}</div>
+            <div className="admin-empty-icon" aria-hidden="true"></div>
             <p>{search ? 'Tidak ada berita yang cocok.' : 'Belum ada berita. Klik "+ Tambah Berita" untuk mulai.'}</p>
           </div>
         ) : (
@@ -303,14 +303,14 @@ export default function KelolaBerita() {
                           onClick={() => handleEdit(b)}
                           aria-label={`Edit ${b.judul}`}
                         >
-                          ✏️ Edit
+                          Edit
                         </button>
                         <button
                           className="admin-btn admin-btn--delete"
                           onClick={() => setDeleteTarget(b)}
                           aria-label={`Hapus ${b.judul}`}
                         >
-                          🗑️ Hapus
+                          Hapus
                         </button>
                       </div>
                     </td>
@@ -325,7 +325,7 @@ export default function KelolaBerita() {
       {/* Add/Edit Modal */}
       {showModal && (
         <BeritaModal
-          title={editTarget ? '✏️ Edit Berita' : '➕ Tambah Berita Baru'}
+          title={editTarget ? 'Edit Berita' : 'Tambah Berita Baru'}
           form={form}
           setForm={setForm}
           onSave={handleSave}
