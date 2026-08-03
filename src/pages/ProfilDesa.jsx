@@ -3,7 +3,7 @@ import { ArrowRight, MapPin, Mountain, Droplets, Thermometer, Users, GraduationC
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
 import StatCounter from '../components/StatCounter';
-import { sejarah, visiMisi, geografi, dusun } from '../data/villageData';
+import { sejarah, visiMisi, geografi, dusun, demografi as staticDemografi } from '../data/villageData';
 import { useAdmin } from '../context/AdminContext';
 import './ProfilDesa.css';
 
@@ -15,13 +15,16 @@ export default function ProfilDesa() {
     return row ? Number(row.jumlah) : 0;
   };
 
-  const totalPenduduk = getSum('Total Penduduk') || 4852;
-  const lakilaki = getSum('Laki-laki') || 2438;
-  const perempuan = getSum('Perempuan') || 2414;
-  const kk = getSum('Kepala Keluarga') || 1524;
+  const totalPenduduk = getSum('Total Penduduk') || staticDemografi.totalPenduduk;
+  const lakilaki = getSum('Laki-laki') || staticDemografi.lakilaki;
+  const perempuan = getSum('Perempuan') || staticDemografi.perempuan;
+  const kk = getSum('Kepala Keluarga') || staticDemografi.kepalaKeluarga;
 
-  const pekerjaan = demografiData.filter(d => d.kategori === 'Pekerjaan').sort((a,b) => b.jumlah - a.jumlah);
-  const pendidikan = demografiData.filter(d => d.kategori === 'Pendidikan').sort((a,b) => b.jumlah - a.jumlah);
+  const dbPekerjaan = demografiData.filter(d => d.kategori === 'Pekerjaan').sort((a,b) => b.jumlah - a.jumlah);
+  const pekerjaan = dbPekerjaan.length > 0 ? dbPekerjaan : staticDemografi.pekerjaan;
+
+  const dbPendidikan = demografiData.filter(d => d.kategori === 'Pendidikan').sort((a,b) => b.jumlah - a.jumlah);
+  const pendidikan = dbPendidikan.length > 0 ? dbPendidikan : staticDemografi.pendidikan;
 
   return (
     <main className="profil-page" id="page-profil">

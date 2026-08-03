@@ -2,17 +2,29 @@ import { User, Phone, Mail, Users } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
 import { useAdmin } from '../context/AdminContext';
+import { perangkatDesa } from '../data/villageData';
 import './Pemerintahan.css';
 
 export default function Pemerintahan() {
   const { pemerintahanData } = useAdmin();
 
-  const kades = pemerintahanData.find((p) => p.urutan === 1) || { nama: 'Belum Diisi', jabatan: 'Kepala Desa' };
-  const sekdes = pemerintahanData.find((p) => p.urutan === 2) || { nama: 'Belum Diisi', jabatan: 'Sekretaris Desa' };
+  const hasData = pemerintahanData && pemerintahanData.length > 0;
+
+  const kades = hasData
+    ? (pemerintahanData.find((p) => p.urutan === 1) || perangkatDesa.kepalaDesa)
+    : perangkatDesa.kepalaDesa;
+
+  const sekdes = hasData
+    ? (pemerintahanData.find((p) => p.urutan === 2) || perangkatDesa.sekretaris)
+    : perangkatDesa.sekretaris;
   
-  // BPD is assumed to have BPD in their title or sequence > 90
-  const bpd = pemerintahanData.filter((p) => p.jabatan.includes('BPD'));
-  const perangkat = pemerintahanData.filter((p) => p.urutan > 2 && !p.jabatan.includes('BPD'));
+  const bpd = hasData && pemerintahanData.some(p => p.jabatan.includes('BPD'))
+    ? pemerintahanData.filter((p) => p.jabatan.includes('BPD'))
+    : perangkatDesa.bpd;
+
+  const perangkat = hasData && pemerintahanData.some(p => p.urutan > 2 && !p.jabatan.includes('BPD'))
+    ? pemerintahanData.filter((p) => p.urutan > 2 && !p.jabatan.includes('BPD'))
+    : perangkatDesa.perangkat;
 
   return (
     <main className="pemerintahan-page" id="page-pemerintahan">
