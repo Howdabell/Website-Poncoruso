@@ -4,24 +4,12 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
 
-:root {
-  --login-bg: #f7f3ea;
-  --login-surface: #fffdf9;
-  --login-surface-alt: #f4ebdc;
-  --login-text: #23341f;
-  --login-text-soft: #5c634f;
-  --login-muted: #7a7568;
-  --login-gold: #c9a84c;
-  --login-gold-deep: #a8872f;
-  --login-border: rgba(201, 168, 76, 0.24);
-}
-
 .admin-login-page {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #f8f3e9 0%, #f2ebdc 100%);
+  background: #0A1209;
   position: relative;
   padding: 20px;
   font-family: 'Inter', sans-serif;
@@ -59,15 +47,15 @@
 .admin-login-card {
   position: relative;
   z-index: 1;
-  background: rgba(255, 253, 249, 0.95);
+  background: rgba(17, 30, 16, 0.85);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--login-border);
+  border: 1px solid rgba(201, 168, 76, 0.18);
   border-radius: 20px;
   padding: 48px 40px;
   width: 100%;
   max-width: 420px;
-  box-shadow: 0 24px 64px rgba(81, 67, 31, 0.16), 0 0 0 1px rgba(201, 168, 76, 0.06);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(201, 168, 76, 0.05);
   animation: loginCardIn 500ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -112,7 +100,7 @@
 
 .admin-login-logo h1 {
   font-family: 'Playfair Display', serif;
-  color: var(--login-text);
+  color: #F5F0E8;
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 6px;
@@ -120,7 +108,7 @@
 }
 
 .admin-login-logo p {
-  color: var(--login-gold-deep);
+  color: #C9A84C;
   font-size: 0.78rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -144,7 +132,7 @@
 .admin-login-field { display: flex; flex-direction: column; gap: 7px; }
 
 .admin-login-field label {
-  color: var(--login-text-soft);
+  color: #C4BDA8;
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -167,18 +155,18 @@
 
 .admin-login-field input {
   width: 100%;
-  background: var(--login-surface);
-  border: 1px solid var(--login-border);
+  background: #0A1209;
+  border: 1px solid rgba(201, 168, 76, 0.2);
   border-radius: 10px;
   padding: 12px 14px 12px 42px;
-  color: var(--login-text);
+  color: #F5F0E8;
   font-size: 0.9rem;
   font-family: 'Inter', sans-serif;
   transition: border-color 200ms ease, box-shadow 200ms ease;
   outline: none;
 }
 
-.admin-login-field input::placeholder { color: #9a9488; }
+.admin-login-field input::placeholder { color: #4a4740; }
 
 .admin-login-field input:focus {
   border-color: rgba(201, 168, 76, 0.5);
@@ -242,7 +230,7 @@
 .admin-login-note {
   text-align: center;
   margin-top: 24px;
-  color: var(--login-muted);
+  color: #4a4740;
   font-size: 0.75rem;
 }
 

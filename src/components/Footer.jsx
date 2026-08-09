@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, ChevronRight } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ChevronRight, UserCheck, ExternalLink } from 'lucide-react';
 import { desaInfo, jamPelayanan } from '../data/villageData';
 import './Footer.css';
 
 const navLinks = [
   { path: '/', label: 'Beranda' },
-  { path: '/berita', label: 'Berita & Pengumuman' },
+  { path: '/profil', label: 'Profil Desa' },
   { path: '/pemerintahan', label: 'Pemerintahan' },
   { path: '/layanan', label: 'Layanan Publik' },
   { path: '/potensi-wisata', label: 'Potensi & Wisata' },
-  { path: '/profil', label: 'Profil Desa' },
+  { path: '/berita', label: 'Berita & Pengumuman' },
 ];
 
 export default function Footer() {
@@ -61,6 +61,12 @@ export default function Footer() {
                 <Phone size={16} className="footer__contact-icon" />
                 <span>{desaInfo.telepon}</span>
               </div>
+              {desaInfo.petugasRegistrasi && (
+                <div className="footer__contact-item">
+                  <UserCheck size={16} className="footer__contact-icon" />
+                  <span>Petugas Registrasi: {desaInfo.petugasRegistrasi}</span>
+                </div>
+              )}
               <div className="footer__contact-item">
                 <Mail size={16} className="footer__contact-icon" />
                 <span>{desaInfo.email}</span>
@@ -83,15 +89,33 @@ export default function Footer() {
             <h4 className="footer__title">Lokasi Desa</h4>
             <div className="footer__map-wrapper">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15830.0!2d110.45!3d-7.25!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMTUnMDAuMCJTIDExMMKwMjcnMDAuMCJF!5e0!3m2!1sid!2sid!4v1"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15830.64032332822!2d110.4038655!3d-7.2141201!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7086b692d4a435%3A0x7d35f598fb734754!2sPoncoruso%2C%20Kec.%20Bawen%2C%20Kabupaten%20Semarang%2C%20Jawa%20Tengah!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
                 width="100%"
-                height="200"
+                height="180"
                 style={{ border: 0, borderRadius: 'var(--border-radius-sm)' }}
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Peta Desa Poncoruso"
               ></iframe>
+              <a
+                href={desaInfo.mapUrl || "https://maps.app.goo.gl/Fy8Lb3ehc1gu5H35A"}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  marginTop: '10px',
+                  color: 'var(--color-accent)',
+                  fontSize: '0.85rem',
+                  fontWeight: 600,
+                  textDecoration: 'none'
+                }}
+              >
+                <span>Buka di Google Maps</span>
+                <ExternalLink size={14} />
+              </a>
             </div>
           </div>
         </div>

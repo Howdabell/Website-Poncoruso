@@ -24,11 +24,6 @@ export function AdminProvider({ children }) {
   /* --- Data State (Phase 2) --- */
   const [pemerintahanData, setPemerintahanData] = useState([]);
   const [demografiData, setDemografiData] = useState([]);
-  const [demografiEducationData, setDemografiEducationData] = useState([]);
-  const [demografiJobData, setDemografiJobData] = useState([]);
-  const [demografiReligionData, setDemografiReligionData] = useState([]);
-  const [demografiRwData, setDemografiRwData] = useState([]);
-  const [demografiSummaryData, setDemografiSummaryData] = useState([]);
   const [layananData, setLayananData] = useState([]);
   const [umkmData, setUmkmData] = useState([]);
   const [apbdesData, setApbdesData] = useState([]);
@@ -41,22 +36,17 @@ export function AdminProvider({ children }) {
     try {
       const [
         beritaRes, wisataRes, galeriRes,
-        pemerintahanRes, demografiRes, demografiEducationRes, demografiJobRes, demografiReligionRes, demografiRwRes, demografiSummaryRes, layananRes, umkmRes, apbdesRes
+        pemerintahanRes, demografiRes, layananRes, umkmRes, apbdesRes
       ] = await Promise.all([
-         supabase.from('berita').select('*').order('created_at', { ascending: false }),
-         supabase.from('wisata').select('*').order('created_at', { ascending: false }),
-         supabase.from('galeri').select('*').order('created_at', { ascending: false }),
-         
-         supabase.from('pemerintahan').select('*').order('urutan', { ascending: true }),
-         supabase.from('demografi').select('*').order('created_at', { ascending: false }),
-         supabase.from('demografi_education').select('*').order('id', { ascending: true }),
-         supabase.from('demografi_job').select('*').order('id', { ascending: true }),
-         supabase.from('demografi_religion').select('*').order('id', { ascending: true }),
-         supabase.from('demografi_rw').select('*').order('id', { ascending: true }),
-         supabase.from('demografi_summary').select('*').order('id', { ascending: true }),
-         supabase.from('layanan_publik').select('*').order('created_at', { ascending: false }),
-         supabase.from('umkm').select('*').order('created_at', { ascending: false }),
-         supabase.from('apbdes').select('*').order('created_at', { ascending: false })
+        supabase.from('berita').select('*').order('created_at', { ascending: false }),
+        supabase.from('wisata').select('*').order('created_at', { ascending: false }),
+        supabase.from('galeri').select('*').order('created_at', { ascending: false }),
+        
+        supabase.from('pemerintahan').select('*').order('urutan', { ascending: true }),
+        supabase.from('demografi').select('*').order('created_at', { ascending: false }),
+        supabase.from('layanan_publik').select('*').order('created_at', { ascending: false }),
+        supabase.from('umkm').select('*').order('created_at', { ascending: false }),
+        supabase.from('apbdes').select('*').order('created_at', { ascending: false })
       ]);
 
       if (beritaRes.data) setBeritaData(beritaRes.data);
@@ -65,11 +55,6 @@ export function AdminProvider({ children }) {
       
       if (pemerintahanRes.data) setPemerintahanData(pemerintahanRes.data);
       if (demografiRes.data) setDemografiData(demografiRes.data);
-      if (demografiEducationRes.data) setDemografiEducationData(demografiEducationRes.data);
-      if (demografiJobRes.data) setDemografiJobData(demografiJobRes.data);
-      if (demografiReligionRes.data) setDemografiReligionData(demografiReligionRes.data);
-      if (demografiRwRes.data) setDemografiRwData(demografiRwRes.data);
-      if (demografiSummaryRes.data) setDemografiSummaryData(demografiSummaryRes.data);
       if (layananRes.data) setLayananData(layananRes.data);
       if (umkmRes.data) setUmkmData(umkmRes.data);
       if (apbdesRes.data) setApbdesData(apbdesRes.data);
@@ -138,10 +123,6 @@ export function AdminProvider({ children }) {
   const galeriActions = createActions('galeri', setGaleriData);
   const pemerintahanActions = createActions('pemerintahan', setPemerintahanData);
   const demografiActions = createActions('demografi', setDemografiData);
-  const demografiEducationActions = createActions('demografi_education', setDemografiEducationData);
-  const demografiJobActions = createActions('demografi_job', setDemografiJobData);
-  const demografiReligionActions = createActions('demografi_religion', setDemografiReligionData);
-  const demografiSummaryActions = createActions('demografi_summary', setDemografiSummaryData);
   const layananActions = createActions('layanan_publik', setLayananData);
   const umkmActions = createActions('umkm', setUmkmData);
   const apbdesActions = createActions('apbdes', setApbdesData);
@@ -181,27 +162,6 @@ export function AdminProvider({ children }) {
         addDemografi: demografiActions.add,
         updateDemografi: demografiActions.update,
         deleteDemografi: demografiActions.remove,
-
-        demografiEducationData,
-        addDemografiEducation: demografiEducationActions.add,
-        updateDemografiEducation: demografiEducationActions.update,
-        deleteDemografiEducation: demografiEducationActions.remove,
-
-        demografiJobData,
-        addDemografiJob: demografiJobActions.add,
-        updateDemografiJob: demografiJobActions.update,
-        deleteDemografiJob: demografiJobActions.remove,
-
-        demografiReligionData,
-        addDemografiReligion: demografiReligionActions.add,
-        updateDemografiReligion: demografiReligionActions.update,
-        deleteDemografiReligion: demografiReligionActions.remove,
-
-        demografiRwData,
-        demografiSummaryData,
-        addDemografiSummary: demografiSummaryActions.add,
-        updateDemografiSummary: demografiSummaryActions.update,
-        deleteDemografiSummary: demografiSummaryActions.remove,
 
         layananData,
         addLayanan: layananActions.add,

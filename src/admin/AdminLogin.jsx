@@ -56,7 +56,7 @@ export default function AdminLogin() {
       <div className={`admin-login-card${shake ? ' shake' : ''}`}>
         {/* Logo */}
         <div className="admin-login-logo">
-          <div className="admin-login-logo-icon" aria-hidden="true"></div>
+          <div className="admin-login-logo-icon">🌿</div>
           <h1>Desa Poncoruso</h1>
           <p>Panel Administrasi</p>
         </div>
@@ -67,6 +67,7 @@ export default function AdminLogin() {
           <div className="admin-login-field">
             <label htmlFor="admin-username">Username</label>
             <div className="admin-login-input-wrap">
+              <span className="admin-login-input-icon">👤</span>
               <input
                 id="admin-username"
                 type="text"
@@ -84,6 +85,7 @@ export default function AdminLogin() {
           <div className="admin-login-field">
             <label htmlFor="admin-password">Password</label>
             <div className="admin-login-input-wrap">
+              <span className="admin-login-input-icon">🔑</span>
               <input
                 id="admin-password"
                 type={showPassword ? 'text' : 'password'}
@@ -105,13 +107,13 @@ export default function AdminLogin() {
                   border: 'none',
                   cursor: 'pointer',
                   fontSize: '1rem',
-                  color: 'var(--login-text-soft)',
+                  color: '#8A8474',
                   padding: '4px',
                   lineHeight: 1,
                 }}
                 aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
               >
-                {showPassword ? 'Sembunyikan' : 'Tampilkan'}
+                {showPassword ? '🙈' : '👁️'}
               </button>
             </div>
           </div>
@@ -126,7 +128,7 @@ export default function AdminLogin() {
             className="admin-login-btn"
             disabled={loading}
           >
-            {loading ? 'Memverifikasi...' : 'Masuk ke Panel Admin'}
+            {loading ? '⏳ Memverifikasi...' : '🔐 Masuk ke Panel Admin'}
           </button>
         </form>
 

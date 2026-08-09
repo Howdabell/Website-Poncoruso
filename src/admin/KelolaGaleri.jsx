@@ -119,7 +119,7 @@ function ConfirmDelete({ item, onConfirm, onClose }) {
           <div className="admin-confirm-icon">🗑️</div>
           <h4>Hapus Foto?</h4>
           <p>
-            Foto <strong style={{ color: 'var(--admin-text)' }}>"{item.caption}"</strong> akan dihapus
+            Foto <strong style={{ color: '#F5F0E8' }}>"{item.caption}"</strong> akan dihapus
             permanen dari galeri.
           </p>
           <div className="admin-confirm-actions">
@@ -224,7 +224,7 @@ export default function KelolaGaleri() {
               border: '1px solid',
               borderColor: filterKategori === k ? 'rgba(201,168,76,0.5)' : 'rgba(201,168,76,0.12)',
               background: filterKategori === k ? 'rgba(201,168,76,0.15)' : 'transparent',
-              color: filterKategori === k ? '#C9A84C' : 'var(--admin-muted)',
+              color: filterKategori === k ? '#C9A84C' : '#8A8474',
               fontSize: '0.8rem',
               fontWeight: '600',
               cursor: 'pointer',
@@ -244,7 +244,7 @@ export default function KelolaGaleri() {
       {filtered.length === 0 ? (
         <div
           style={{
-            background: 'var(--admin-surface)',
+            background: '#141f13',
             border: '1px solid rgba(201,168,76,0.08)',
             borderRadius: '14px',
           }}
@@ -311,7 +311,7 @@ export default function KelolaGaleri() {
           style={{
             textAlign: 'center',
             marginTop: '20px',
-            color: 'var(--admin-muted)',
+            color: '#4a4740',
             fontSize: '0.8rem',
           }}
         >

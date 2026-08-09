@@ -4,15 +4,15 @@ import { useAdmin } from '../context/AdminContext';
 import './admin.css';
 
 const NAV_ITEMS = [
-  { path: '/admin', label: 'Dashboard', end: true },
-  { path: '/admin/berita', label: 'Kelola Berita', end: false },
-  { path: '/admin/wisata', label: 'Kelola Wisata', end: false },
-  { path: '/admin/galeri', label: 'Kelola Galeri', end: false },
-  { path: '/admin/pemerintahan', label: 'Kelola Pemerintahan', end: false },
-  { path: '/admin/demografi', label: 'Kelola Demografi', end: false },
-  { path: '/admin/layanan', label: 'Kelola Layanan', end: false },
-  { path: '/admin/umkm', label: 'Kelola UMKM', end: false },
-  { path: '/admin/apbdes', label: 'Kelola APBDes', end: false },
+  { path: '/admin', label: 'Dashboard', icon: '📊', end: true },
+  { path: '/admin/berita', label: 'Kelola Berita', icon: '📰', end: false },
+  { path: '/admin/wisata', label: 'Kelola Wisata', icon: '🏔️', end: false },
+  { path: '/admin/galeri', label: 'Kelola Galeri', icon: '🖼️', end: false },
+  { path: '/admin/pemerintahan', label: 'Kelola Pemerintahan', icon: '🏛️', end: false },
+  { path: '/admin/demografi', label: 'Kelola Demografi', icon: '📈', end: false },
+  { path: '/admin/layanan', label: 'Kelola Layanan', icon: '🛎️', end: false },
+  { path: '/admin/umkm', label: 'Kelola UMKM', icon: '🛍️', end: false },
+  { path: '/admin/apbdes', label: 'Kelola APBDes', icon: '💰', end: false },
 ];
 
 const PAGE_LABELS = {
@@ -66,7 +66,7 @@ export default function AdminLayout() {
       {/* ---- Sidebar ---- */}
       <aside className={`admin-sidebar${sidebarOpen ? ' open' : ''}`} aria-label="Sidebar Admin">
         <div className="admin-sidebar-header">
-          <div className="admin-logo-icon" aria-hidden="true"></div>
+          <div className="admin-logo-icon">🌿</div>
           <div>
             <div className="admin-logo-title">Poncoruso</div>
             <div className="admin-logo-sub">Panel Admin</div>
@@ -81,6 +81,7 @@ export default function AdminLayout() {
               end={item.end}
               className={({ isActive }) => `admin-nav-link${isActive ? ' active' : ''}`}
             >
+              <span className="admin-nav-icon">{item.icon}</span>
               <span>{item.label}</span>
             </NavLink>
           ))}
@@ -93,6 +94,7 @@ export default function AdminLayout() {
             target="_blank"
             rel="noopener noreferrer"
           >
+            <span className="admin-nav-icon">🌐</span>
             <span>Lihat Website</span>
           </a>
           <button
@@ -100,6 +102,7 @@ export default function AdminLayout() {
             className="admin-logout-btn"
             onClick={handleLogout}
           >
+            <span className="admin-nav-icon">🚪</span>
             <span>Keluar</span>
           </button>
         </div>
@@ -121,7 +124,7 @@ export default function AdminLayout() {
             {currentLabel} — Desa Poncoruso
           </div>
           <div className="admin-topbar-user">
-            <span>Admin</span>
+            <span>👤</span> Admin
           </div>
         </header>
 

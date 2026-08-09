@@ -5,11 +5,11 @@ import './Navbar.css';
 
 const navLinks = [
   { path: '/', label: 'Beranda' },
-  { path: '/berita', label: 'Berita' },
+  { path: '/profil', label: 'Profil Desa' },
   { path: '/pemerintahan', label: 'Pemerintahan' },
   { path: '/layanan', label: 'Layanan Publik' },
   { path: '/potensi-wisata', label: 'Potensi & Wisata' },
-  { path: '/profil', label: 'Profil Desa' },
+  { path: '/berita', label: 'Berita' },
 ];
 
 export default function Navbar() {

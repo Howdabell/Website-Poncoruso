@@ -38,7 +38,7 @@
   animation: fadeInUp 0.8s ease both;
 }
 
-.page-hero__content span {
+.page-hero__content > span {
   display: inline-block;
   margin-bottom: var(--space-md);
   font-size: var(--text-sm);

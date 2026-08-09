@@ -2,12 +2,15 @@ import { MapPin, Star, Phone, ShoppingBag, Coffee, ArrowRight } from 'lucide-rea
 import { Link } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
-import { produkUnggulan } from '../data/villageData';
+import { produkUnggulan, wisata as staticWisata, umkm as staticUmkm } from '../data/villageData';
 import { useAdmin } from '../context/AdminContext';
 import './PotensiWisata.css';
 
 export default function PotensiWisata() {
-  const { wisataData: wisata, umkmData: umkm } = useAdmin();
+  const { wisataData, umkmData } = useAdmin();
+
+  const wisata = (wisataData && wisataData.length > 0) ? wisataData : staticWisata;
+  const umkm = (umkmData && umkmData.length > 0) ? umkmData : staticUmkm;
 
   return (
     <main className="potensi-page" id="page-potensi">

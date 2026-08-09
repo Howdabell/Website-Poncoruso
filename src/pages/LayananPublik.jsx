@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, Clock, Phone, CheckCircle, FileText, CreditCard, Users, Baby, Home, Truck } from 'lucide-react';
+import { ChevronDown, ChevronUp, Clock, Phone, CheckCircle, FileText, CreditCard, Users, Baby, Home, Truck, UserCheck } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
-import { jamPelayanan, desaInfo } from '../data/villageData';
+import { jamPelayanan, desaInfo, layananPublik as staticLayananPublik } from '../data/villageData';
 import { useAdmin } from '../context/AdminContext';
 import './LayananPublik.css';
 
@@ -11,6 +11,8 @@ const iconMap = { FileText, CreditCard, Users, Baby, Home, Truck };
 export default function LayananPublik() {
   const { layananData } = useAdmin();
   const [openService, setOpenService] = useState(null);
+
+  const activeLayanan = (layananData && layananData.length > 0) ? layananData : staticLayananPublik;
 
   const toggleService = (id) => {
     setOpenService(openService === id ? null : id);
@@ -50,9 +52,17 @@ export default function LayananPublik() {
                   ))}
                 </div>
               </div>
-              <div className="jam-bar__contact">
-                <Phone size={16} className="text-accent" />
-                <span>{desaInfo.telepon}</span>
+              <div className="jam-bar__contact" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <div>
+                  <Phone size={16} className="text-accent" />
+                  <span>{desaInfo.telepon}</span>
+                </div>
+                {desaInfo.petugasRegistrasi && (
+                  <div style={{ fontSize: '0.85rem' }}>
+                    <UserCheck size={14} className="text-accent" style={{ display: 'inline', marginRight: '4px' }} />
+                    <span>Petugas Registrasi: <strong>{desaInfo.petugasRegistrasi}</strong></span>
+                  </div>
+                )}
               </div>
             </div>
           </ScrollReveal>
@@ -69,12 +79,12 @@ export default function LayananPublik() {
           />
 
           <div className="layanan-list">
-            {layananData.map((lp, i) => {
+            {activeLayanan.map((lp, i) => {
               const IconComponent = iconMap[lp.ikon] || iconMap['FileText'];
               const isOpen = openService === lp.id;
               
-              const persyaratanList = typeof lp.persyaratan === 'string' ? lp.persyaratan.split('\n').filter(Boolean) : [];
-              const prosedurList = typeof lp.prosedur === 'string' ? lp.prosedur.split('\n').filter(Boolean) : [];
+              const persyaratanList = typeof lp.persyaratan === 'string' ? lp.persyaratan.split('\n').filter(Boolean) : (Array.isArray(lp.persyaratan) ? lp.persyaratan : []);
+              const prosedurList = typeof lp.prosedur === 'string' ? lp.prosedur.split('\n').filter(Boolean) : (Array.isArray(lp.prosedur) ? lp.prosedur : []);
 
               return (
                 <ScrollReveal key={lp.id} delay={i * 80}>
@@ -162,11 +172,11 @@ export default function LayananPublik() {
             <SectionHeader
               subtitle="Butuh Bantuan?"
               title="Hubungi Kantor Desa"
-              description="Jika Anda membutuhkan informasi lebih lanjut tentang layanan desa, silakan hubungi kantor desa atau datang langsung pada jam pelayanan."
+              description="Jika Anda membutuhkan informasi lebih lanjut tentang layanan desa atau pendaftaran kependudukan, silakan hubungi kantor desa atau Petugas Registrasi Desa."
             />
             <div style={{ display: 'flex', justifyContent: 'center', gap: 'var(--space-md)', flexWrap: 'wrap' }}>
-              <a href={`tel:${desaInfo.telepon}`} className="btn btn--primary">
-                <Phone size={16} /> Telepon Kantor Desa
+              <a href={`tel:${desaInfo.petugasRegistrasi}`} className="btn btn--primary">
+                <UserCheck size={16} /> Petugas Registrasi: {desaInfo.petugasRegistrasi}
               </a>
               <a href={`mailto:${desaInfo.email}`} className="btn btn--outline">
                 Email Desa

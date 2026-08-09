@@ -3,22 +3,28 @@ import { ArrowRight, MapPin, Mountain, Droplets, Thermometer, Users, GraduationC
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
 import StatCounter from '../components/StatCounter';
-import { sejarah, visiMisi, geografi, dusun } from '../data/villageData';
+import { sejarah, visiMisi, geografi, dusun, demografi as staticDemografi } from '../data/villageData';
 import { useAdmin } from '../context/AdminContext';
 import './ProfilDesa.css';
 
 export default function ProfilDesa() {
-  const { demografiData, demografiEducationData, demografiJobData, demografiSummaryData } = useAdmin();
+  const { demografiData } = useAdmin();
 
-  const summary = demografiSummaryData && demografiSummaryData.length > 0 ? demografiSummaryData[0] : null;
+  const getSum = (nama) => {
+    const row = demografiData.find(d => d.nama === nama);
+    return row ? Number(row.jumlah) : 0;
+  };
 
-  const totalPenduduk = summary ? summary.total_penduduk : (demografiData.find(d => d.nama === 'Total Penduduk') ? Number(demografiData.find(d => d.nama === 'Total Penduduk').jumlah) : 4852);
-  const lakilaki = summary ? summary.laki : (demografiData.find(d => d.nama === 'Laki-laki') ? Number(demografiData.find(d => d.nama === 'Laki-laki').jumlah) : 2438);
-  const perempuan = summary ? summary.perempuan : (demografiData.find(d => d.nama === 'Perempuan') ? Number(demografiData.find(d => d.nama === 'Perempuan').jumlah) : 2414);
-  const kk = demografiData.find(d => d.nama === 'Kepala Keluarga') ? Number(demografiData.find(d => d.nama === 'Kepala Keluarga').jumlah) : 1524;
+  const totalPenduduk = getSum('Total Penduduk') || staticDemografi.totalPenduduk;
+  const lakilaki = getSum('Laki-laki') || staticDemografi.lakilaki;
+  const perempuan = getSum('Perempuan') || staticDemografi.perempuan;
+  const kk = getSum('Kepala Keluarga') || staticDemografi.kepalaKeluarga;
 
-  const pekerjaan = demografiJobData.slice().sort((a,b) => (b.jumlah || 0) - (a.jumlah || 0));
-  const pendidikan = demografiEducationData.slice().sort((a,b) => b.jumlah - a.jumlah);
+  const dbPekerjaan = demografiData.filter(d => d.kategori === 'Pekerjaan').sort((a,b) => b.jumlah - a.jumlah);
+  const pekerjaan = dbPekerjaan.length > 0 ? dbPekerjaan : staticDemografi.pekerjaan;
+
+  const dbPendidikan = demografiData.filter(d => d.kategori === 'Pendidikan').sort((a,b) => b.jumlah - a.jumlah);
+  const pendidikan = dbPendidikan.length > 0 ? dbPendidikan : staticDemografi.pendidikan;
 
   return (
     <main className="profil-page" id="page-profil">
@@ -188,18 +194,15 @@ export default function ProfilDesa() {
                 <h4><Briefcase size={18} /> Mata Pencaharian</h4>
                 <div className="bar-chart">
                   {pekerjaan.map((p, i) => {
-                    const nums = pekerjaan.map(x => Number(x.jumlah || 0));
-                    const maxVal = nums.length ? Math.max(...nums) : 1;
-                    const val = Number(p.jumlah || 0);
-                    const width = (val / maxVal) * 100;
-                    const label = p.pekerjaan || p.nama || '';
+                    const maxVal = Math.max(...pekerjaan.map(x => x.jumlah));
+                    const width = (p.jumlah / maxVal) * 100;
                     return (
                       <div key={i} className="bar-chart__row">
-                        <span className="bar-chart__label">{label}</span>
+                        <span className="bar-chart__label">{p.nama}</span>
                         <div className="bar-chart__track">
                           <div className="bar-chart__fill" style={{ width: `${width}%` }}></div>
                         </div>
-                        <span className="bar-chart__value">{val.toLocaleString('id-ID')}</span>
+                        <span className="bar-chart__value">{p.jumlah.toLocaleString('id-ID')}</span>
                       </div>
                     );
                   })}
@@ -211,17 +214,15 @@ export default function ProfilDesa() {
                 <h4><GraduationCap size={18} /> Tingkat Pendidikan</h4>
                 <div className="bar-chart">
                   {pendidikan.map((p, i) => {
-                    const maxVal = Math.max(...pendidikan.map(x => Number(x.jumlah || 0)));
-                    const val = Number(p.jumlah || 0);
-                    const width = (val / maxVal) * 100;
-                    const label = p.tingkat || p.nama || '';
+                    const maxVal = Math.max(...pendidikan.map(x => x.jumlah));
+                    const width = (p.jumlah / maxVal) * 100;
                     return (
                       <div key={i} className="bar-chart__row">
-                        <span className="bar-chart__label">{label}</span>
+                        <span className="bar-chart__label">{p.nama}</span>
                         <div className="bar-chart__track">
                           <div className="bar-chart__fill bar-chart__fill--alt" style={{ width: `${width}%` }}></div>
                         </div>
-                        <span className="bar-chart__value">{val.toLocaleString('id-ID')}</span>
+                        <span className="bar-chart__value">{p.jumlah.toLocaleString('id-ID')}</span>
                       </div>
                     );
                   })}
