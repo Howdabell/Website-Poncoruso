@@ -110,14 +110,33 @@ function BeritaModal({ title, form, setForm, onSave, onClose }) {
               />
             </div>
             <div className="admin-form-group">
-              <label htmlFor="b-gambar">URL Gambar</label>
-              <input
-                id="b-gambar"
-                name="gambar"
-                value={form.gambar}
-                onChange={handleChange}
-                placeholder="Contoh: /hero-1.jpg atau https://..."
-              />
+              <label>Gambar Berita</label>
+              <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      const reader = new FileReader();
+                      reader.onload = (event) => {
+                        setForm(prev => ({ ...prev, gambar: event.target?.result || '' }));
+                      };
+                      reader.readAsDataURL(file);
+                    }
+                  }}
+                  style={{
+                    flex: 1,
+                    padding: '8px 12px',
+                    border: '1px solid rgba(201,168,76,0.22)',
+                    borderRadius: '8px',
+                    background: 'var(--admin-surface)',
+                    color: 'var(--admin-text)',
+                    fontSize: '0.9rem',
+                    cursor: 'pointer',
+                  }}
+                />
+              </div>
               {form.gambar && (
                 <div style={{ marginTop: '10px', borderRadius: '8px', overflow: 'hidden', maxHeight: '120px' }}>
                   <img

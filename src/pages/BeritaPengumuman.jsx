@@ -1,4 +1,4 @@
-import { Calendar, Clock, MapPin, ArrowRight, Bell, Megaphone, BarChart3 } from 'lucide-react';
+import { Calendar, Clock, MapPin, ArrowRight, Megaphone, BarChart3 } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
 import { agenda, pengumuman } from '../data/villageData';
@@ -11,6 +11,22 @@ function formatDate(dateStr) {
 
 function formatCurrency(num) {
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
+}
+
+function BeritaCardImage({ src, alt, kategori }) {
+  const fallback = '/no_img.png';
+
+  return (
+    <div className="berita-full-card__image">
+      <img
+        src={src || fallback}
+        alt={alt}
+        onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = fallback; }}
+      />
+      <div className="berita-full-card__overlay"></div>
+      <span className="berita-full-card__cat">{kategori}</span>
+    </div>
+  );
 }
 
 export default function BeritaPengumuman() {
@@ -56,11 +72,7 @@ export default function BeritaPengumuman() {
             {berita.map((b, i) => (
               <ScrollReveal key={b.id} delay={i * 100}>
                 <article className="berita-full-card" id={`berita-full-${b.id}`}>
-                  <div className="berita-full-card__image">
-                    <img src={b.gambar} alt={b.judul} />
-                    <div className="berita-full-card__overlay"></div>
-                    <span className="berita-full-card__cat">{b.kategori}</span>
-                  </div>
+                  <BeritaCardImage src={b.gambar} alt={b.judul} kategori={b.kategori} />
                   <div className="berita-full-card__content">
                     <div className="berita-full-card__date">
                       <Calendar size={14} />

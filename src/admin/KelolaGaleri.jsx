@@ -31,14 +31,33 @@ function GaleriModal({ title, form, setForm, onSave, onClose }) {
         <form onSubmit={handleSubmit}>
           <div className="admin-modal-body">
             <div className="admin-form-group">
-              <label htmlFor="g-gambar">URL Gambar</label>
-              <input
-                id="g-gambar"
-                name="gambar"
-                value={form.gambar}
-                onChange={handleChange}
-                placeholder="Contoh: /hero-1.jpg atau https://..."
-              />
+              <label>Foto Galeri</label>
+              <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      const reader = new FileReader();
+                      reader.onload = (event) => {
+                        setForm(prev => ({ ...prev, gambar: event.target?.result || '' }));
+                      };
+                      reader.readAsDataURL(file);
+                    }
+                  }}
+                  style={{
+                    flex: 1,
+                    padding: '8px 12px',
+                    border: '1px solid rgba(201,168,76,0.22)',
+                    borderRadius: '8px',
+                    background: 'var(--admin-surface)',
+                    color: 'var(--admin-text)',
+                    fontSize: '0.9rem',
+                    cursor: 'pointer',
+                  }}
+                />
+              </div>
               {/* Image preview */}
               {form.gambar && (
                 <div
