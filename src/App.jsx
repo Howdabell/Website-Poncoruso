@@ -9,6 +9,7 @@ import Pemerintahan from './pages/Pemerintahan';
 import LayananPublik from './pages/LayananPublik';
 import PotensiWisata from './pages/PotensiWisata';
 import BeritaPengumuman from './pages/BeritaPengumuman';
+import BeritaDetail from './pages/BeritaDetail';
 
 import AdminLogin from './admin/AdminLogin';
 import AdminLayout from './admin/AdminLayout';
@@ -66,6 +67,7 @@ function AppContent() {
         <Route path="/layanan" element={<LayananPublik />} />
         <Route path="/potensi-wisata" element={<PotensiWisata />} />
         <Route path="/berita" element={<BeritaPengumuman />} />
+        <Route path="/berita/:id" element={<BeritaDetail />} />
       </Routes>
       <Footer />
     </>

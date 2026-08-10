@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Calendar, Clock, MapPin, ArrowRight, Megaphone, BarChart3 } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
@@ -71,7 +72,12 @@ export default function BeritaPengumuman() {
           <div className="berita-full-grid">
             {berita.map((b, i) => (
               <ScrollReveal key={b.id} delay={i * 100}>
-                <article className="berita-full-card" id={`berita-full-${b.id}`}>
+                <Link
+                  to={`/berita/${b.id}`}
+                  className="berita-full-card"
+                  id={`berita-full-${b.id}`}
+                  style={{ display: 'block', textDecoration: 'none' }}
+                >
                   <BeritaCardImage src={b.gambar} alt={b.judul} kategori={b.kategori} />
                   <div className="berita-full-card__content">
                     <div className="berita-full-card__date">
@@ -84,7 +90,7 @@ export default function BeritaPengumuman() {
                       Baca Selengkapnya <ArrowRight size={14} />
                     </div>
                   </div>
-                </article>
+                </Link>
               </ScrollReveal>
             ))}
           </div>
