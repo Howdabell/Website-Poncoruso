@@ -121,13 +121,13 @@ export const perangkatDesa = {
     nama: 'Haryoko',
     jabatan: 'Kepala Desa',
     periode: 'Periode Berjalan',
-    foto: null,
+    foto: '/Foto_Kepala_Desa.jpeg',
     sambutan: 'Assalamualaikum Wr. Wb. Selamat datang di Website Resmi Desa Poncoruso. Website ini kami hadirkan sebagai media informasi dan transparansi pemerintahan desa. Semoga website ini bermanfaat bagi seluruh masyarakat Desa Poncoruso dan masyarakat luas pada umumnya.',
   },
   sekretaris: {
     nama: 'Budi Sumarsis, SE',
     jabatan: 'Sekretaris Desa',
-    foto: null,
+    foto: '/Foto_Sekretaris_Desa.jpeg',
   },
   perangkat: [
     { nama: 'Rokhimin, Amd.', jabatan: 'Kaur Keuangan', foto: null },
@@ -484,22 +484,37 @@ export const agenda = [
 
 export const apbdes = {
   tahun: 2025,
-  totalPendapatan: 1850000000,
-  totalBelanja: 1785000000,
+  // Angka Anggaran (APB)
+  totalAnggaranPendapatan: 1421140000,
+  totalAnggaranBelanja: 1250917998,
+  // Angka Realisasi (dari baner resmi)
+  totalPendapatan: 1417043749,
+  totalBelanja: 1140016495,
+  surplusDefisit: 277027254,
+  pembiayaanNetto: 155222002,
+  silpaTahunBerjalan: 121805252,
+  // Rincian SILPA
+  silpaRincian: [
+    { nama: 'ADD 2024', jumlah: 1247737 },
+    { nama: 'ADD 2025', jumlah: 11690502 },
+    { nama: 'Dana Desa (DD)', jumlah: 73367473 },
+    { nama: 'BHPDRD', jumlah: 28800680 },
+    { nama: 'Lain-lain (DLL)', jumlah: 6698860 },
+  ],
   spiPendapatan: [
-    { nama: 'Dana Desa (DD)', jumlah: 950000000 },
-    { nama: 'Alokasi Dana Desa (ADD)', jumlah: 450000000 },
-    { nama: 'Bagi Hasil Pajak', jumlah: 180000000 },
-    { nama: 'Pendapatan Asli Desa (PADes)', jumlah: 120000000 },
-    { nama: 'Bantuan Provinsi', jumlah: 100000000 },
-    { nama: 'Lain-lain', jumlah: 50000000 },
+    { nama: 'Pendapatan Asli Desa', anggaran: 24400000, jumlah: 24400000 },
+    { nama: 'Dana Desa (DD)', anggaran: 802131000, jumlah: 802131000 },
+    { nama: 'Bagi Hasil Pajak & Retribusi', anggaran: 201830000, jumlah: 196533975 },
+    { nama: 'Alokasi Dana Desa (ADD)', anggaran: 372779000, jumlah: 372779000 },
+    { nama: 'Bantuan Keuangan Kabupaten/Kota', anggaran: 20000000, jumlah: 20000000 },
+    { nama: 'Pendapatan Lain-Lain', anggaran: 0, jumlah: 1199774 },
   ],
   spiBelanja: [
-    { nama: 'Bidang Penyelenggaraan Pemerintahan', jumlah: 450000000 },
-    { nama: 'Bidang Pembangunan Desa', jumlah: 680000000 },
-    { nama: 'Bidang Pembinaan Kemasyarakatan', jumlah: 185000000 },
-    { nama: 'Bidang Pemberdayaan Masyarakat', jumlah: 320000000 },
-    { nama: 'Bidang Penanggulangan Bencana', jumlah: 150000000 },
+    { nama: 'Bidang Penyelenggaraan Pemerintah Desa', anggaran: 567630407, jumlah: 515525218 },
+    { nama: 'Bidang Pelaksanaan Pembangunan Desa', anggaran: 410478000, jumlah: 373812727 },
+    { nama: 'Bidang Pembinaan Kemasyarakatan', anggaran: 86464550, jumlah: 69464550 },
+    { nama: 'Bidang Pemberdayaan Masyarakat', anggaran: 70516000, jumlah: 91214000 },
+    { nama: 'Bidang Penanggulangan Bencana, Darurat & Mendesak Desa', anggaran: 115829041, jumlah: 90000000 },
   ],
 };
 
@@ -525,5 +540,5 @@ export const statistikCepat = [
   { label: 'Penduduk', value: 2707, suffix: 'Jiwa', icon: 'Users' },
   { label: 'Luas Wilayah', value: 127.01, suffix: 'Ha', icon: 'MapPin' },
   { label: 'Dusun', value: 2, suffix: 'Dusun', icon: 'Home' },
-  { label: 'RT/RW', value: 12, suffix: 'RT', icon: 'Building' },
+  { label: 'RT/RW', value: 12, suffix: 'RT / 2 RW', icon: 'Building' },
 ];

@@ -1,5 +1,5 @@
 /* ============================================
-   PEMERINTAHAN
+   PEMERINTAHAN  —  Desa Poncoruso
    ============================================ */
 
 /* ========== SAMBUTAN ========== */
@@ -9,11 +9,7 @@
   gap: var(--space-4xl);
   align-items: center;
 }
-
-.sambutan__photo {
-  position: relative;
-}
-
+.sambutan__photo { position: relative; }
 .sambutan__photo-placeholder {
   width: 100%;
   height: 420px;
@@ -25,24 +21,25 @@
   color: var(--color-text-muted);
   border: 1px solid var(--color-border-subtle);
 }
-
+.sambutan__photo-img {
+  width: 100%;
+  height: 420px;
+  border-radius: var(--border-radius-lg);
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
 .sambutan__photo-accent {
   position: absolute;
-  bottom: -12px;
-  right: -12px;
-  width: 100%;
-  height: 100%;
+  bottom: -12px; right: -12px;
+  width: 100%; height: 100%;
   border: 2px solid var(--color-accent-gold);
   border-radius: var(--border-radius-lg);
   opacity: 0.2;
   z-index: -1;
 }
-
-.sambutan__content h2 {
-  font-size: var(--text-4xl);
-  margin: var(--space-md) 0 var(--space-lg);
-}
-
+.sambutan__content h2 { font-size: var(--text-4xl); margin: var(--space-md) 0 var(--space-lg); }
 .sambutan__quote {
   font-family: var(--font-heading);
   font-style: italic;
@@ -53,97 +50,384 @@
   border-left: 3px solid var(--color-accent-gold);
   margin-bottom: var(--space-2xl);
 }
+.sambutan__info h4 { font-size: var(--text-xl); color: var(--color-text-primary); margin-bottom: var(--space-xs); }
+.sambutan__info p  { margin-bottom: var(--space-xs); }
 
-.sambutan__info h4 {
-  font-size: var(--text-xl);
-  color: var(--color-text-primary);
-  margin-bottom: var(--space-xs);
+/* ============================================
+   BAGAN — Official SOTK Desa Poncoruso
+   ============================================ */
+.bagan--official {
+  position: relative;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 32px 28px 40px;
+  background: rgba(14, 25, 13, 0.8);
+  border: 2px solid rgba(201, 168, 76, 0.35);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
 }
 
-.sambutan__info p {
-  margin-bottom: var(--space-xs);
+/* The absolutely-positioned SVG canvas that holds all lines */
+.bagan__svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px rgba(201, 168, 76, 0.4));
 }
 
-/* ========== ORG CHART ========== */
-.org-top {
+/* ── Lampiran Header Stamp ── */
+.bagan__lampiran-bar {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
 }
 
-.org-card {
-  text-align: center;
-  padding: var(--space-xl) var(--space-2xl) !important;
-  min-width: 250px;
-}
-
-.org-card--primary {
-  background: linear-gradient(135deg, rgba(201, 168, 76, 0.15), rgba(201, 168, 76, 0.05));
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius);
-}
-
-.org-card--secondary {
-  background: var(--color-bg-card);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--border-radius);
-}
-
-.org-card__photo {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: rgba(201, 168, 76, 0.1);
+.bagan__lampiran-box {
+  border: 1.5px dashed rgba(201, 168, 76, 0.45);
+  border-radius: 8px;
+  padding: 8px 16px;
+  background: rgba(10, 18, 9, 0.7);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.bagan__lampiran-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   color: var(--color-accent-gold);
-  margin: 0 auto var(--space-md);
-  border: 2px solid var(--color-border);
+  text-transform: uppercase;
 }
 
-.org-card__photo--sm {
-  width: 60px;
-  height: 60px;
-}
-
-.org-card h4 {
-  font-size: var(--text-base);
+.bagan__lampiran-title {
+  font-size: 11px;
+  font-weight: 700;
   color: var(--color-text-primary);
-  margin-bottom: var(--space-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
-.org-card__position {
-  font-size: var(--text-sm);
-  color: var(--color-accent-gold);
+.bagan__lampiran-sub {
+  font-size: 10px;
+  color: var(--color-text-secondary);
 }
 
-/* Connector Lines */
-.org-connector {
+/* ════════════════════════════════════════
+   HIERARCHY LAYOUT
+   Level 1: Kades (top, left-anchored)
+   Level 2: Sekdes+Kaur (right of spine)
+   Level 3: Kasi (full width, bottom)
+   ════════════════════════════════════════ */
+
+/* Width of the "spine" column that holds Kades */
+:root { --spine-col: 260px; }
+
+/* ── Level 1: Kades ── */
+.bagan__level {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.bagan__level--1 {
+  margin-bottom: 0;        /* no gap—spine runs directly from here */
+  justify-content: flex-start;
+  padding-left: 0;
+}
+
+/* ── Level 2: Sekdes + Kaurs (offset to right of spine) ── */
+.bagan__level--sekretariat {
+  margin-top: 0;           /* stacks directly after Kades row */
+  margin-bottom: 50px;
+  align-items: flex-start;
+  gap: 0;
+}
+
+/* Invisible spacer that holds the left "spine" column width */
+.bagan__spine-spacer {
+  flex: 0 0 var(--spine-col);
+  min-width: var(--spine-col);
+}
+
+/* Sekdes + Kaur block sits to the right of the spacer */
+.bagan__sekretariat-group {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--space-md) 0;
+  padding-left: 32px;    /* extra gap between spine and Sekdes box */
 }
 
-.org-line--vertical {
-  width: 2px;
-  height: 40px;
-  background: var(--color-border);
+.bagan__card-anchor {
+  display: inline-flex;
 }
 
-.org-line--horizontal {
-  width: 60%;
-  max-width: 700px;
-  height: 2px;
-  background: var(--color-border);
+/* Kaur group sits below Sekdes */
+.bagan__kaur-group {
+  margin-top: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
-/* Perangkat Grid */
-.org-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-xl);
-  margin-top: var(--space-md);
+/* ── Section Titles above Tiers ── */
+.bagan__tier-header {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.bagan__tier-title {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent-gold-light);
+  background: #121f11;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  padding: 5px 16px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 3;
+}
+
+.bagan__tier-subtitle {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+/* Generic flex row (used for Kaur row) */
+.bagan__cards-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* ── Kasi Row: all Kasis span the FULL width evenly ── */
+.bagan__kasi-row {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  width: 100%;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.bagan__kasi-row .bagan-card {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+}
+
+/* ============================================
+   BAGAN CARDS
+   ============================================ */
+.bagan-card {
+  text-align: center;
+  padding: 16px 14px;
+  border-radius: var(--border-radius);
+  min-width: 140px;
+  max-width: 180px;
+  flex: 1 1 140px;
+  background: #111e10;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  position: relative;
+  z-index: 3;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.bagan-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent-gold);
+  box-shadow: 0 8px 30px rgba(201, 168, 76, 0.3);
+}
+
+/* Kepala Desa — Gold aura */
+.bagan-card--kades {
+  min-width: 210px;
+  max-width: 250px;
+  padding: 22px 18px;
+  background: linear-gradient(145deg, rgba(201,168,76,0.2), #111e10);
+  border: 2px solid var(--color-accent-gold);
+  box-shadow: 0 0 35px rgba(201, 168, 76, 0.25), 0 8px 30px rgba(0,0,0,0.4);
+}
+
+/* Sekretaris Desa — Refined accent */
+.bagan-card--sekdes {
+  min-width: 180px;
+  max-width: 220px;
+  padding: 18px 16px;
+  background: linear-gradient(145deg, rgba(201,168,76,0.12), #111e10);
+  border: 1.5px solid rgba(201,168,76,0.5);
+}
+
+.bagan-card__badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-gold);
+  background: rgba(201,168,76,0.14);
+  padding: 2px 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(201,168,76,0.3);
+}
+
+/* Card Photos */
+.bagan-card__photo {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-gold);
+  margin: 0 auto 10px;
+  border: 2px solid var(--color-accent-gold);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.bagan-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.bagan-card__photo--sm {
+  width: 52px;
+  height: 52px;
+  border-color: rgba(201,168,76,0.45);
+}
+
+.bagan-card__content {
+  width: 100%;
+}
+
+.bagan-card__jabatan {
+  display: block;
+  font-size: 10.5px;
+  color: var(--color-accent-gold-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.bagan-card__nama {
+  font-size: 13.5px;
+  color: var(--color-text-primary);
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.bagan-card__periode {
+  display: block;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* ── Legend: Keterangan Garis ── */
+.bagan__legend {
+  margin-top: 30px;
+  padding: 16px 20px;
+  border-radius: var(--border-radius);
+  background: rgba(10, 18, 9, 0.85);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.bagan__legend-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-accent-gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bagan__legend-items {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.bagan__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bagan__legend-line {
+  display: inline-block;
+  width: 36px;
+  flex-shrink: 0;
+}
+
+.bagan__legend-line--solid {
+  height: 3px;
+  background: #C9A84C;
+  border-radius: 2px;
+  box-shadow: 0 0 6px rgba(201, 168, 76, 0.4);
+}
+
+.bagan__legend-line--dashed {
+  height: 0;
+  border-top: 2.5px dashed #E5A93C;
+}
+
+.bagan__legend-text {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.bagan__legend-text strong {
+  color: var(--color-text-primary);
 }
 
 /* ========== BPD ========== */
@@ -152,18 +436,15 @@
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-xl);
 }
-
 .bpd-card {
   display: flex;
   align-items: center;
   gap: var(--space-lg);
 }
-
 .bpd-card__photo {
-  width: 60px;
-  height: 60px;
+  width: 60px; height: 60px;
   border-radius: 50%;
-  background: rgba(201, 168, 76, 0.1);
+  background: rgba(201,168,76,0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -171,27 +452,33 @@
   flex-shrink: 0;
   border: 1px solid var(--color-border);
 }
-
-.bpd-card__info h4 {
-  font-size: var(--text-base);
-  color: var(--color-text-primary);
-  margin-bottom: var(--space-xs);
-}
-
-.bpd-card__info span {
-  font-size: var(--text-sm);
-}
+.bpd-card__info h4  { font-size: var(--text-base); color: var(--color-text-primary); margin-bottom: var(--space-xs); }
+.bpd-card__info span { font-size: var(--text-sm); }
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 1024px) {
   .sambutan { grid-template-columns: 1fr; }
-  .sambutan__photo-placeholder { height: 300px; max-width: 350px; margin: 0 auto; }
-  .org-grid { grid-template-columns: repeat(2, 1fr); }
+  .sambutan__photo-placeholder, .sambutan__photo-img {
+    height: 300px; max-width: 350px; margin: 0 auto; display: block;
+  }
   .bpd-grid { grid-template-columns: repeat(2, 1fr); }
+  .bagan__grid-split {
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+  }
 }
 
-@media (max-width: 768px) {
-  .org-grid { grid-template-columns: 1fr; }
+@media (max-width: 880px) {
+  .bagan__svg {
+    display: none;
+  }
+  .bagan__grid-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 28px;
+  }
+  .bagan__sub-group {
+    margin-top: 24px;
+  }
   .bpd-grid { grid-template-columns: 1fr; }
-  .org-card { min-width: auto; }
 }

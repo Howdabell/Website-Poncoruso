@@ -251,10 +251,6 @@ export default function ProfilDesa() {
                   <p>{d.deskripsi}</p>
                   <div className="dusun-detail__info">
                     <div className="dusun-detail__info-item">
-                      <span className="text-accent">Kepala Dusun</span>
-                      <strong>{d.kepala}</strong>
-                    </div>
-                    <div className="dusun-detail__info-item">
                       <span className="text-accent">Penduduk</span>
                       <strong>{d.penduduk.toLocaleString('id-ID')} Jiwa</strong>
                     </div>

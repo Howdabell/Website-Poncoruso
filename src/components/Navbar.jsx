@@ -42,7 +42,7 @@ export default function Navbar() {
         {/* Brand */}
         <Link to="/" className="navbar__brand" id="navbar-brand">
           <div className="navbar__logo-wrapper">
-            <span className="navbar__logo-text">P</span>
+            <img src="/logo.png" alt="Logo Desa Poncoruso" className="navbar__logo-img" />
           </div>
           <div className="navbar__brand-text">
             <span className="navbar__brand-name">Desa Poncoruso</span>
