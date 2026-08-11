@@ -8,7 +8,7 @@ import { supabase } from '../lib/supabase';
 
 const AdminContext = createContext(null);
 
-const ADMIN_CREDENTIALS = { username: 'admin', password: 'poncoruso2025' };
+const ADMIN_CREDENTIALS = { username: 'poncoruso', password: 'poncorusoxundip' };
 
 export function AdminProvider({ children }) {
   /* --- Auth --- */
