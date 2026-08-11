@@ -24,7 +24,7 @@ export default function Footer() {
           <div className="footer__col" id="footer-about">
             <div className="footer__brand">
               <div className="footer__logo">
-                <span>P</span>
+                <img src="/logo.png" alt="Logo Desa Poncoruso" className="footer__logo-img" />
               </div>
               <div>
                 <h3 className="footer__brand-name">Desa Poncoruso</h3>
