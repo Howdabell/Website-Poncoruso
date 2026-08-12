@@ -57,10 +57,6 @@ export default function Footer() {
                 <MapPin size={16} className="footer__contact-icon" />
                 <span>{desaInfo.alamat}</span>
               </div>
-              <div className="footer__contact-item">
-                <Phone size={16} className="footer__contact-icon" />
-                <span>{desaInfo.telepon}</span>
-              </div>
               {desaInfo.petugasRegistrasi && (
                 <div className="footer__contact-item">
                   <UserCheck size={16} className="footer__contact-icon" />
@@ -122,7 +118,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="footer__bottom">
-          <p>&copy; {new Date().getFullYear()} Pemerintah Desa Poncoruso. Hak Cipta Dilindungi.</p>
+          <p>&copy; {new Date().getFullYear()} KKN-T IDBU 17 Uiversitas Diponegoro. Hak Cipta Dilindungi.</p>
           <p className="footer__credit">Kecamatan Bawen, Kabupaten Semarang, Jawa Tengah</p>
         </div>
       </div>

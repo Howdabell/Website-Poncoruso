@@ -102,7 +102,7 @@ export const dusun = [
     penduduk: 1854,
     rtRw: '8 RT / 1 RW',
     keunggulan: ['Pusat Pemerintahan', 'Dusun Santri', 'Pengolahan Tahu Tempe', 'Srikandi Craft', 'Panca Laras Kicau Mania'],
-    gambar: '/hero-3.jpg',
+    gambar: '/Poncoruso.jpeg',
   },
   {
     id: 'srumbung-gunung',
@@ -112,7 +112,7 @@ export const dusun = [
     penduduk: 853,
     rtRw: '4 RT / 1 RW',
     keunggulan: ['Kerukunan Antar Umat Beragama', 'Pokdarwis DWKP Srumbung Gunung', 'Tuk Gono Hot Spring', 'Teras Alam Homestay', 'UMKM Beragam'],
-    gambar: '/hero-2.jpg',
+    gambar: '/Srumbung_Gunung.jpeg',
   },
 ];
 

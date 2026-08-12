@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, Clock, Phone, CheckCircle, FileText, CreditCard, Users, Baby, Home, Truck, UserCheck } from 'lucide-react';
+import { ChevronDown, ChevronUp, Clock, CheckCircle, FileText, CreditCard, Users, Baby, Home, Truck, UserCheck } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
 import { jamPelayanan, desaInfo, layananPublik as staticLayananPublik } from '../data/villageData';
@@ -22,7 +22,7 @@ export default function LayananPublik() {
     <main className="layanan-page" id="page-layanan">
       {/* Hero */}
       <section className="page-hero" id="layanan-hero">
-        <img src="/hero-2.jpg" alt="Layanan Publik" className="page-hero__bg" />
+        <img src="/Poncoruso.jpeg" alt="Layanan Publik" className="page-hero__bg" />
         <div className="page-hero__overlay"></div>
         <div className="page-hero__content container">
           <span className="text-uppercase text-accent">Pelayanan Masyarakat</span>
@@ -53,10 +53,6 @@ export default function LayananPublik() {
                 </div>
               </div>
               <div className="jam-bar__contact" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <div>
-                  <Phone size={16} className="text-accent" />
-                  <span>{desaInfo.telepon}</span>
-                </div>
                 {desaInfo.petugasRegistrasi && (
                   <div style={{ fontSize: '0.85rem' }}>
                     <UserCheck size={14} className="text-accent" style={{ display: 'inline', marginRight: '4px' }} />

@@ -2,19 +2,19 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ChevronDown, ArrowRight, Users, MapPin, Home, Building,
-  FileText, CreditCard, Baby, Truck, Clock, Star, Coffee, Mountain
+  FileText, CreditCard, Baby, Truck, Star
 } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import SectionHeader from '../components/SectionHeader';
 import StatCounter from '../components/StatCounter';
-import { desaInfo, dusun, statistikCepat, layananPublik, produkUnggulan } from '../data/villageData';
+import { desaInfo, dusun, statistikCepat, layananPublik as staticLayananPublik } from '../data/villageData';
 import { useAdmin } from '../context/AdminContext';
 import './Beranda.css';
 
 const heroSlides = [
   { image: '/hero-1.jpg', title: 'Selamat Datang', subtitle: 'di Desa Poncoruso', desc: 'Desa yang Asri, Maju, dan Berbudaya — Kec. Bawen, Kab. Semarang' },
-  { image: '/hero-2.jpg', title: 'Dusun', subtitle: 'Srumbung Gunung', desc: 'Keindahan alam pegunungan dengan udara sejuk dan pemandangan yang memukau' },
-  { image: '/hero-3.jpg', title: 'Dusun', subtitle: 'Poncoruso', desc: 'Pusat kegiatan pemerintahan dan perekonomian desa yang dinamis' },
+  { image: '/Srumbung_Gunung.jpeg', title: 'Dusun', subtitle: 'Srumbung Gunung', desc: 'Keindahan alam pegunungan dengan udara sejuk dan pemandangan yang memukau' },
+  { image: '/Poncoruso.jpeg', title: 'Dusun', subtitle: 'Poncoruso', desc: 'Pusat kegiatan pemerintahan dan perekonomian desa yang dinamis' },
 ];
 
 const iconMap = {
@@ -26,7 +26,8 @@ function formatDate(dateStr) {
 }
 
 export default function Beranda() {
-  const { beritaData: berita, wisataData: wisata } = useAdmin();
+  const { beritaData: berita, wisataData: wisata, layananData } = useAdmin();
+  const activeLayanan = (layananData && layananData.length > 0) ? layananData : staticLayananPublik;
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -38,7 +39,8 @@ export default function Beranda() {
 
   return (
     <main className="beranda" id="page-beranda">
-      {/* ====== HERO SECTION ====== */}
+
+      {/* ====== 1. HERO SECTION ====== */}
       <section className="hero" id="hero-section">
         {heroSlides.map((slide, index) => (
           <div
@@ -66,7 +68,6 @@ export default function Beranda() {
               </Link>
             </div>
           </div>
-          {/* Slide Indicators */}
           <div className="hero__indicators">
             {heroSlides.map((_, index) => (
               <button
@@ -105,7 +106,7 @@ export default function Beranda() {
         </div>
       </section>
 
-      {/* ====== TENTANG DESA (Mini) ====== */}
+      {/* ====== 2. PROFIL DESA — Tentang Desa ====== */}
       <section className="section about-mini" id="about-mini">
         <div className="container">
           <div className="about-mini__grid">
@@ -116,8 +117,8 @@ export default function Beranda() {
                 <div className="gold-line"></div>
                 <p>{desaInfo.deskripsiSingkat}</p>
                 <p>
-                  Terletak di Kecamatan Bawen, Kabupaten Semarang, desa ini memiliki dua dusun 
-                  yang masing-masing memiliki keunikan tersendiri — Dusun Srumbung Gunung dengan 
+                  Terletak di Kecamatan Bawen, Kabupaten Semarang, desa ini memiliki dua dusun
+                  yang masing-masing memiliki keunikan tersendiri — Dusun Srumbung Gunung dengan
                   keindahan pegunungannya dan Dusun Poncoruso sebagai pusat pemerintahan desa.
                 </p>
                 <Link to="/profil" className="btn btn--outline">
@@ -128,10 +129,10 @@ export default function Beranda() {
             <ScrollReveal className="reveal-right">
               <div className="about-mini__image-group">
                 <div className="about-mini__image-main">
-                  <img src="/hero-1.jpg" alt="Desa Poncoruso" />
+                  <img src="/Poncoruso.jpeg" alt="Desa Poncoruso" />
                 </div>
                 <div className="about-mini__image-accent">
-                  <img src="/hero-2.jpg" alt="Pemandangan Desa" />
+                  <img src="/Srumbung_Gunung.jpeg" alt="Pemandangan Desa" />
                 </div>
                 <div className="about-mini__badge glass-card">
                   <Star size={20} className="text-accent" />
@@ -146,7 +147,7 @@ export default function Beranda() {
         </div>
       </section>
 
-      {/* ====== DUA DUSUN ====== */}
+      {/* ====== 2. PROFIL DESA — Dua Dusun ====== */}
       <section className="section section--accent dusun-section" id="dusun-section">
         <div className="container">
           <SectionHeader
@@ -183,7 +184,7 @@ export default function Beranda() {
         </div>
       </section>
 
-      {/* ====== LAYANAN CEPAT ====== */}
+      {/* ====== 4. LAYANAN PUBLIK ====== */}
       <section className="section layanan-cepat" id="layanan-cepat">
         <div className="container">
           <SectionHeader
@@ -192,7 +193,7 @@ export default function Beranda() {
             description="Akses informasi layanan administrasi desa dengan mudah dan transparan"
           />
           <div className="layanan-cepat__grid stagger-children">
-            {layananPublik.slice(0, 6).map((lp, i) => {
+            {activeLayanan.slice(0, 6).map((lp, i) => {
               const IconComponent = iconMap[lp.ikon];
               return (
                 <ScrollReveal key={lp.id}>
@@ -213,7 +214,49 @@ export default function Beranda() {
         </div>
       </section>
 
-      {/* ====== BERITA TERBARU ====== */}
+      {/* ====== 5. POTENSI & WISATA ====== */}
+      <section className="section potensi-preview" id="potensi-preview">
+        <div className="container">
+          <SectionHeader
+            subtitle="Keunggulan Desa"
+            title="Potensi & Wisata"
+            description="Jelajahi kekayaan alam dan budaya Desa Poncoruso"
+          />
+          <div className="potensi-preview__grid">
+            {wisata && wisata.map((w, i) => (
+              <ScrollReveal key={w.id} delay={i * 150}>
+                <div className="wisata-card" id={`wisata-card-${w.id}`}>
+                  <div className="wisata-card__image">
+                    <img src={w.gambar} alt={w.nama} />
+                    <div className="wisata-card__overlay"></div>
+                  </div>
+                  <div className="wisata-card__content">
+                    <span className="wisata-card__location">
+                      <MapPin size={14} /> {w.lokasi}
+                    </span>
+                    <h3>{w.nama}</h3>
+                    <p>{w.deskripsi}</p>
+                    <div className="wisata-card__footer">
+                      <span className="wisata-card__ticket">
+                        <Star size={14} /> Tiket: {w.tiket}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+          <ScrollReveal>
+            <div className="text-center" style={{ marginTop: 'var(--space-2xl)' }}>
+              <Link to="/potensi-wisata" className="btn btn--primary">
+                Jelajahi Potensi Desa <ArrowRight size={16} />
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ====== 6. BERITA & PENGUMUMAN ====== */}
       <section className="section section--dark berita-preview" id="berita-preview">
         <div className="container">
           <SectionHeader
@@ -277,73 +320,10 @@ export default function Beranda() {
         </div>
       </section>
 
-      {/* ====== POTENSI DESA ====== */}
-      <section className="section potensi-preview" id="potensi-preview">
-        <div className="container">
-          <SectionHeader
-            subtitle="Keunggulan Desa"
-            title="Potensi & Wisata"
-            description="Jelajahi kekayaan alam dan budaya Desa Poncoruso"
-          />
-          <div className="potensi-preview__grid">
-            {wisata.map((w, i) => (
-              <ScrollReveal key={w.id} delay={i * 150}>
-                <div className="wisata-card" id={`wisata-card-${w.id}`}>
-                  <div className="wisata-card__image">
-                    <img src={w.gambar} alt={w.nama} />
-                    <div className="wisata-card__overlay"></div>
-                  </div>
-                  <div className="wisata-card__content">
-                    <span className="wisata-card__location">
-                      <MapPin size={14} /> {w.lokasi}
-                    </span>
-                    <h3>{w.nama}</h3>
-                    <p>{w.deskripsi}</p>
-                    <div className="wisata-card__footer">
-                      <span className="wisata-card__ticket">
-                        <Star size={14} /> Tiket: {w.tiket}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-          <ScrollReveal>
-            <div className="text-center" style={{ marginTop: 'var(--space-2xl)' }}>
-              <Link to="/potensi-wisata" className="btn btn--primary">
-                Jelajahi Potensi Desa <ArrowRight size={16} />
-              </Link>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* ====== PRODUK UNGGULAN STRIP ====== */}
-      <section className="section section--accent produk-strip" id="produk-strip">
-        <div className="container">
-          <SectionHeader
-            subtitle="Produk Lokal"
-            title="Produk Unggulan Desa"
-          />
-          <div className="produk-strip__grid">
-            {produkUnggulan.map((p, i) => (
-              <ScrollReveal key={i} delay={i * 120}>
-                <div className="produk-item glass-card">
-                  <span className="produk-item__number">0{i + 1}</span>
-                  <h4>{p.nama}</h4>
-                  <p>{p.deskripsi}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ====== CTA SECTION ====== */}
       <section className="cta-section" id="cta-section">
         <div className="cta-section__bg">
-          <img src="/hero-1.jpg" alt="" />
+          <img src="/Poncoruso.jpeg" alt="" />
           <div className="cta-section__overlay"></div>
         </div>
         <div className="container cta-section__content">
@@ -362,6 +342,7 @@ export default function Beranda() {
           </ScrollReveal>
         </div>
       </section>
+
     </main>
   );
 }

@@ -125,10 +125,7 @@ function OrgBagan({ kades, sekdes, kaurs, kasis }) {
       // drops into each Kaur
       kEs.forEach(k => S(k.cx, kaurJY, k.cx, k.top));
 
-      /* ── 4. Coordination: Kaur zone → Kasi junction (dashed) ── */
-      const kaurBottomY  = Math.max(...kEs.map(k => k.bottom));
-      const kaurCenterX  = (kaurMinX + kaurMaxX) / 2;
-      D(kaurCenterX, kaurBottomY, kaurCenterX, kasiJY);
+      /* ── 4. Coordination: Kaur zone → Kasi junction (dashed) — REMOVED ── */
     }
 
     /* ── 5. Kasi junction horizontal bars + drops ──
@@ -349,29 +346,6 @@ export default function Pemerintahan() {
         </div>
       </section>
 
-      {/* ── BPD ── */}
-      <section className="section" id="bpd-section">
-        <div className="container">
-          <SectionHeader subtitle="Pengawasan" title="Badan Permusyawaratan Desa (BPD)" />
-          <div className="bpd-grid stagger-children">
-            {bpd.map((b, i) => (
-              <ScrollReveal key={i}>
-                <div className="bpd-card glass-card" id={`bpd-${i}`}>
-                  <div className="bpd-card__photo">
-                    {b.foto
-                      ? <img src={b.foto} alt={b.nama} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
-                      : <User size={28} />}
-                  </div>
-                  <div className="bpd-card__info">
-                    <h4>{b.nama}</h4>
-                    <span className="text-accent">{b.jabatan}</span>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
 
     </main>
   );
