@@ -38,6 +38,7 @@
   border-radius: var(--border-radius-lg);
   opacity: 0.2;
   z-index: -1;
+  pointer-events: none;
 }
 .sambutan__content h2 { font-size: var(--text-4xl); margin: var(--space-md) 0 var(--space-lg); }
 .sambutan__quote {
@@ -468,6 +469,8 @@
   .sambutan__photo-placeholder, .sambutan__photo-img {
     height: 300px; max-width: 350px; margin: 0 auto; display: block;
   }
+  /* Sembunyikan accent border agar tidak overflow ke kanan */
+  .sambutan__photo-accent { display: none; }
   .bpd-grid { grid-template-columns: repeat(2, 1fr); }
   .bagan__grid-split {
     grid-template-columns: 220px 1fr;
@@ -489,3 +492,93 @@
   }
   .bpd-grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 768px) {
+  .sambutan__quote {
+    padding-left: var(--space-md);
+    font-size: var(--text-base);
+  }
+
+  .bagan--official {
+    padding: 20px 14px 28px;
+    overflow-x: auto;
+  }
+
+  .bagan__kasi-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .bagan-card {
+    min-width: 120px;
+    max-width: none;
+    flex: 1 1 120px;
+    padding: 12px 10px;
+  }
+
+  .bagan-card--kades {
+    min-width: 160px;
+    max-width: none;
+    padding: 16px 14px;
+  }
+
+  .bagan-card--sekdes {
+    min-width: 150px;
+    max-width: none;
+  }
+
+  .bagan__sekretariat-group {
+    padding-left: 16px;
+  }
+
+  .bagan__spine-spacer {
+    flex: 0 0 180px;
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sambutan__photo-placeholder, .sambutan__photo-img {
+    height: 240px;
+    max-width: 280px;
+  }
+
+  .sambutan__content h2 { font-size: var(--text-3xl); }
+
+  .bagan--official {
+    padding: 16px 10px 24px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bagan__level {
+    min-width: 520px;
+  }
+
+  .bagan__level--sekretariat {
+    min-width: 520px;
+  }
+
+  .bagan__kasi-row {
+    min-width: 520px;
+  }
+
+  .bagan__lampiran-bar {
+    min-width: 520px;
+    justify-content: flex-start;
+  }
+
+  /* Wrap bagan in horizontal scroll container */
+  .bagan__scroll-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+
+  .bpd-grid { grid-template-columns: 1fr; }
+
+  .bpd-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+

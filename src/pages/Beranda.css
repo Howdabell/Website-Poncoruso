@@ -54,7 +54,9 @@
   flex-direction: column;
   justify-content: center;
   height: 100%;
+  padding-top: var(--header-height);
 }
+
 
 .hero__text {
   max-width: 650px;
@@ -99,6 +101,7 @@
   gap: var(--space-md);
   flex-wrap: wrap;
 }
+
 
 .hero__indicators {
   position: absolute;
@@ -233,7 +236,9 @@
 .about-mini__image-group {
   position: relative;
   height: 500px;
+  overflow: hidden;
 }
+
 
 .about-mini__image-main {
   position: absolute;
@@ -866,6 +871,11 @@
 
   .hero__desc {
     font-size: var(--text-base);
+    max-width: 100%;
+  }
+
+  .hero__text {
+    max-width: 100%;
   }
 
   .stats-bar {
@@ -886,6 +896,19 @@
 
   .about-mini__image-group {
     height: 350px;
+  }
+
+  /* Pastikan gambar tidak melebihi tinggi container */
+  .about-mini__image-main {
+    height: 270px;
+  }
+
+  .about-mini__image-accent {
+    height: 200px;
+  }
+
+  .about-mini__badge {
+    display: none;
   }
 
   .layanan-cepat__grid {
@@ -914,8 +937,92 @@
     flex-direction: column;
   }
 
+  .hero__title {
+    font-size: var(--text-3xl);
+  }
+
+  .hero__label {
+    font-size: var(--text-xs);
+  }
+
+  .hero__desc {
+    font-size: var(--text-sm);
+    max-width: 100%;
+  }
+
+  .hero__text {
+    max-width: 100%;
+  }
+
+  .about-mini__image-group {
+    height: 280px;
+  }
+
+  .about-mini__image-main {
+    height: 220px;
+    width: 80%;
+  }
+
+  .about-mini__image-accent {
+    height: 170px;
+    width: 65%;
+    bottom: 10px;
+  }
+
+  .about-mini__badge {
+    display: none;
+  }
+
+  .dusun-card__content {
+    padding: var(--space-lg);
+  }
+
+  .dusun-card__image {
+    height: 200px;
+  }
+
+  .dusun-card__meta {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .layanan-card {
+    padding: var(--space-xl);
+  }
+
   .cta-section__actions {
     flex-direction: column;
     align-items: center;
+  }
+
+  .cta-section__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stats-bar {
+    margin-top: -20px;
+    padding: 0 var(--space-md);
+  }
+
+  .stats-bar__item {
+    padding: var(--space-md);
+  }
+
+  .stat-counter__value {
+    font-size: var(--text-xl);
+  }
+
+  .berita-preview__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .berita-side__image {
+    width: 80px;
+    height: 75px;
+  }
+
+  .wisata-card__image {
+    height: 180px;
   }
 }

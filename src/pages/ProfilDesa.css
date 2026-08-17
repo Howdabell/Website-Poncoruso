@@ -73,6 +73,7 @@
 
 .profil-split__image {
   position: relative;
+  overflow: hidden;
 }
 
 .profil-split__image img {
@@ -392,6 +393,8 @@
   .demo-charts { grid-template-columns: 1fr; }
   .dusun-detail { grid-template-columns: 1fr; }
   .dusun-detail--reverse { direction: ltr; }
+
+  .profil-split__accent-border { display: none; }
 }
 
 @media (max-width: 768px) {
@@ -401,3 +404,28 @@
   .dusun-detail__info { flex-direction: column; gap: var(--space-md); }
   .bar-chart__row { grid-template-columns: 100px 1fr 50px; }
 }
+
+@media (max-width: 480px) {
+  .page-hero { height: 45vh; min-height: 280px; }
+  .page-hero__content h1 { font-size: var(--text-3xl); }
+  .page-hero__content p { font-size: var(--text-sm); }
+
+  .profil-split__image img { height: 280px; }
+
+  .visi-card__text { font-size: var(--text-xl); }
+
+  .demo-stats { grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+
+  .bar-chart__row { grid-template-columns: 80px 1fr 45px; }
+  .bar-chart__label { font-size: var(--text-xs); }
+
+  .dusun-detail__image img { height: 240px; }
+  .dusun-detail__content h3 { font-size: var(--text-2xl); }
+
+  .dusun-detail__number { font-size: var(--text-4xl); }
+
+  .batas-grid { grid-template-columns: 1fr; }
+
+  .misi-item { padding-left: var(--space-2xl) !important; }
+}
+

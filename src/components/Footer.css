@@ -190,3 +190,18 @@
     gap: var(--space-sm);
   }
 }
+
+@media (max-width: 480px) {
+  .footer {
+    padding-top: var(--space-2xl);
+    margin-top: var(--space-3xl);
+  }
+
+  .footer__grid {
+    gap: var(--space-xl);
+  }
+
+  .footer__map-wrapper iframe {
+    height: 180px;
+  }
+}

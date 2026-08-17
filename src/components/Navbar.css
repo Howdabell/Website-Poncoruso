@@ -63,6 +63,7 @@
 .navbar__brand-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .navbar__brand-name {
@@ -71,12 +72,16 @@
   font-weight: 600;
   line-height: 1.2;
   color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .navbar__brand-sub {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
   letter-spacing: 0.05em;
+  white-space: nowrap;
 }
 
 /* ---------- Desktop Links ---------- */
@@ -131,14 +136,15 @@
   display: none;
   color: var(--color-text-primary);
   padding: var(--space-sm);
-  z-index: 1001;
+  z-index: 1002;
+  position: relative;
 }
 
 /* ---------- Mobile Menu ---------- */
 .navbar__mobile {
   position: fixed;
   inset: 0;
-  z-index: 999;
+  z-index: 1001;
   background: var(--color-bg-primary);
   display: flex;
   flex-direction: column;
@@ -152,6 +158,21 @@
 .navbar__mobile--open {
   transform: translateX(0);
   visibility: visible;
+}
+
+/* Saat mobile menu terbuka: sembunyikan brand agar tidak melayang di atas menu */
+.navbar--menu-open .navbar__brand {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.navbar--menu-open {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
 }
 
 .navbar__mobile-links {
@@ -226,5 +247,37 @@
 
   .navbar__mobile {
     padding: var(--space-xl);
+  }
+
+  .navbar__brand-name {
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__mobile-link {
+    font-size: var(--text-xl);
+    padding: var(--space-xs) 0;
+  }
+
+  .navbar__mobile {
+    padding: var(--space-lg);
+  }
+
+  .navbar__mobile-links {
+    gap: var(--space-md);
+  }
+
+  .navbar__mobile-footer {
+    margin-top: var(--space-xl);
+  }
+
+  .navbar__brand-name {
+    font-size: var(--text-sm);
+  }
+
+  .navbar__logo-wrapper {
+    width: 36px;
+    height: 36px;
   }
 }

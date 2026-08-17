@@ -95,6 +95,9 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -155,6 +158,8 @@ button {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--space-xl);
+  padding-left: max(var(--space-xl), env(safe-area-inset-left));
+  padding-right: max(var(--space-xl), env(safe-area-inset-right));
 }
 
 .container--narrow {
@@ -502,10 +507,28 @@ button {
     --text-5xl: 1.75rem;
     --text-4xl: 1.5rem;
     --text-3xl: 1.25rem;
+    --space-5xl: 5rem;
+    --space-4xl: 4rem;
+    --space-3xl: 3rem;
   }
 
   .container {
     padding: 0 var(--space-md);
+    padding-left: max(var(--space-md), env(safe-area-inset-left));
+    padding-right: max(var(--space-md), env(safe-area-inset-right));
+  }
+
+  .btn {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--text-xs);
+  }
+
+  .section {
+    padding: var(--space-2xl) 0;
+  }
+
+  .glass-card {
+    padding: var(--space-lg);
   }
 }
 

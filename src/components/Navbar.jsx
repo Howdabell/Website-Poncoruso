@@ -37,7 +37,7 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`} id="main-navbar">
+    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''} ${mobileOpen ? 'navbar--menu-open' : ''}`} id="main-navbar">
       <div className="navbar__inner container">
         {/* Brand */}
         <Link to="/" className="navbar__brand" id="navbar-brand">

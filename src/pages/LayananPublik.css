@@ -271,3 +271,48 @@
   .layanan-accordion__icon { width: 44px; height: 44px; }
   .layanan-detail-meta { flex-direction: column; gap: var(--space-lg); }
 }
+
+@media (max-width: 480px) {
+  .jam-bar { margin-top: -10px; padding: 0 var(--space-md); }
+
+  .jam-bar__inner {
+    padding: var(--space-lg) !important;
+    gap: var(--space-lg);
+  }
+
+  .jam-bar__icon { width: 44px; height: 44px; }
+
+  .jam-bar__schedule {
+    gap: var(--space-md);
+  }
+
+  .layanan-accordion__header {
+    padding: var(--space-md);
+  }
+
+  .layanan-accordion__left h3 {
+    font-size: var(--text-base);
+  }
+
+  .layanan-accordion__left p {
+    font-size: var(--text-xs);
+  }
+
+  .layanan-accordion__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .layanan-accordion__content {
+    padding: 0 var(--space-lg) var(--space-lg);
+    padding-top: var(--space-md);
+  }
+
+  .layanan-detail-meta {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+}
+

@@ -257,3 +257,33 @@
   .produk-unggulan-grid { grid-template-columns: 1fr; }
   .wisata-full-card__content { padding: var(--space-xl); }
 }
+
+@media (max-width: 480px) {
+  .wisata-full-card__image { height: 200px; }
+  .wisata-full-card__content { padding: var(--space-lg); }
+
+  .wisata-full-card__content h3 {
+    font-size: var(--text-2xl);
+  }
+
+  .umkm-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  .umkm-card__footer {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .produk-unggulan-card {
+    padding: var(--space-xl);
+  }
+
+  .produk-unggulan-card__icon {
+    width: 56px;
+    height: 56px;
+  }
+}
+

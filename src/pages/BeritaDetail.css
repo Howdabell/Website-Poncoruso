@@ -474,3 +474,43 @@
     text-align: center;
   }
 }
+
+@media (max-width: 480px) {
+  .berita-detail-hero {
+    height: 300px;
+  }
+
+  .berita-detail-hero__title {
+    font-size: var(--text-xl);
+  }
+
+  .berita-detail-hero__meta {
+    gap: var(--space-md);
+  }
+
+  .berita-detail-article {
+    padding: var(--space-lg);
+    border-radius: var(--border-radius-sm);
+  }
+
+  .berita-detail-lead {
+    font-size: var(--text-base);
+    padding-left: var(--space-md);
+  }
+
+  .berita-detail-footer-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .berita-detail-cta__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .berita-detail-cta__inner .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
